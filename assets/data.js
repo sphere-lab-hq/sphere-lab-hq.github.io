@@ -271,25 +271,18 @@ window.SPHERE_DATA = {
     },
     {
       group: "Undergraduate Researchers",
-      name: "Chaz Hardy",
-      role: "Undergraduate Student Intern",
-      email: "chardy12@my.tnstate.edu",
-      photo: "images/member-hardy.jpg",
-      initials: "CH",
-      bio: "Field sampling, laboratory wettability analysis, and variable-rate nitrogen management research."
-    },
-    {
-      group: "Undergraduate Researchers",
-      name: "Anthony Lucas",
-      role: "Undergraduate Student Intern",
+      name: "Kloee Washington",
+      role: "Undergraduate Student Researcher (TSU)",
       email: "",
-      photo: "images/member-lucas.jpg",
-      initials: "AL",
-      bio: "Undergraduate field and laboratory assistant supporting SPHERE Lab soil and hydrology projects."
+      photo: "images/member-washington.jpg",
+      initials: "KW",
+      bio: "Undergraduate researcher at Tennessee State University supporting SPHERE Lab soil physics and hydrology projects."
     }
   ],
 
   mentoredAlumni: [
+    { name: "Chaz Hardy", level: "Former Undergraduate Mentee (TSU)", note: "Field sampling, laboratory soil wettability analysis, and variable-rate nitrogen management research (co-author, Agriculture 2026)." },
+    { name: "Anthony Lucas", level: "Former Undergraduate Mentee (TSU)", note: "Undergraduate field and laboratory assistant supporting SPHERE Lab soil and hydrology projects." },
     { name: "Cassandra Bonfil", level: "Ph.D. Mentee (UC Davis)", note: "Soil nitrate sensing protocols; winner of 3 student presentation contests including 2 at AGU." },
     { name: "Charlie Chen", level: "Ph.D. Mentee (UC Davis)", note: "Co-developed Ph.D. research plan awarded $10,000 Meter Group instrumentation grant." },
     { name: "William N. Lennon", level: "M.Sc. Mentee (UC Davis)", note: "Evaluated deep vadose zone monitoring system performance using bromide tracers." },
