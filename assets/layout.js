@@ -100,9 +100,9 @@
               </div>
             </div>
 
-            <a href="outreach.html" class="${navCls('outreach')}">Grants &amp; Outreach</a>
+            <a href="grants.html" class="${navCls('grants')}">Grants</a>
+            <a href="outreach.html" class="${navCls('outreach')}">Outreach &amp; News</a>
             <a href="gallery.html" class="${navCls('gallery')}">Gallery</a>
-            <a href="news.html" class="${navCls('news')}">News</a>
             <a href="contact.html" class="${navCls('contact')}">Contact</a>
 
             <button id="openSearchBtn" type="button" title="Search Site (/)"
@@ -123,9 +123,9 @@
           <a href="people.html" class="block py-1.5 text-brand-100 hover:text-white">People</a>
           <a href="publications.html" class="block py-1.5 text-brand-100 hover:text-white">Publications</a>
           <a href="teaching.html" class="block py-1.5 text-brand-100 hover:text-white">Teaching</a>
-          <a href="outreach.html" class="block py-1.5 text-brand-100 hover:text-white">Grants &amp; Outreach</a>
+          <a href="grants.html" class="block py-1.5 text-brand-100 hover:text-white">Grants</a>
+          <a href="outreach.html" class="block py-1.5 text-brand-100 hover:text-white">Outreach &amp; News</a>
           <a href="gallery.html" class="block py-1.5 text-brand-100 hover:text-white">Gallery</a>
-          <a href="news.html" class="block py-1.5 text-brand-100 hover:text-white">News &amp; Openings</a>
           <a href="contact.html" class="block py-1.5 text-brand-100 hover:text-white">Contact</a>
           <a href="${D.coursesUrl}" target="_blank" rel="noopener" class="block py-2 font-bold text-amber-300 border-t border-brand-700 mt-2">Courses Hub App ↗</a>
         </div>
@@ -163,9 +163,9 @@
               <a href="people.html" class="hover:text-white">People</a>
               <a href="publications.html" class="hover:text-white">Publications</a>
               <a href="teaching.html" class="hover:text-white">Teaching</a>
-              <a href="outreach.html" class="hover:text-white">Grants &amp; Outreach</a>
+              <a href="grants.html" class="hover:text-white">Grants</a>
+              <a href="outreach.html" class="hover:text-white">Outreach &amp; News</a>
               <a href="gallery.html" class="hover:text-white">Photo Gallery</a>
-              <a href="news.html" class="hover:text-white">News &amp; Openings</a>
               <a href="${D.coursesUrl}" target="_blank" rel="noopener" class="text-amber-300 hover:text-amber-200 font-semibold">Courses Hub ↗</a>
             </div>
           </div>
@@ -192,7 +192,7 @@
 
   const searchIndex = [
     ...D.publications.map(p => ({ type: "Publication", title: p.title, sub: `${p.year} • ${p.venue}`, text: `${p.title} ${p.authors} ${p.venue} ${p.year}`, url: "publications.html" })),
-    ...D.grants.map(g => ({ type: "Grant", title: g.title, sub: `${g.sponsor} (${g.amount})`, text: `${g.title} ${g.sponsor} ${g.role} ${g.period}`, url: "outreach.html" })),
+    ...D.grants.map(g => ({ type: "Grant", title: g.title, sub: `${g.shortSponsor || g.sponsor} • ${g.period}`, text: `${g.title} ${g.sponsor} ${g.shortSponsor || ""} ${g.role} ${g.period} ${g.grantNumber || ""}`, url: "grants.html" })),
     ...D.researchAreas.map(r => ({ type: "Research", title: r.title, sub: r.tag, text: `${r.title} ${r.summary} ${r.methods.join(" ")}`, url: `research.html#${r.id}` })),
     ...D.courses.map(c => ({ type: "Course", title: `${c.code}: ${c.title}`, sub: c.level, text: `${c.code} ${c.title} ${c.description} ${c.topics.join(" ")}`, url: `teaching.html#${c.slug}` })),
     ...D.people.map(m => ({ type: "People", title: m.name, sub: m.role, text: `${m.name} ${m.role} ${m.bio || ""}`, url: "people.html" })),
