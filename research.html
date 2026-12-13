@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research | SPHERE Lab — Dr. Felix Ogunmokun</title>
+  <meta name="description" content="Research themes, active projects, and soil physics instrumentation in the SPHERE Lab." />
+  <link rel="icon" type="image/png" href="images/sphere-logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            soil: {
+              50: '#f5f7f2', 100: '#e7ede0', 200: '#cfdcc2', 300: '#adc398',
+              400: '#85a36b', 500: '#5f8046', 600: '#496534', 700: '#394f2a',
+              800: '#2f4024', 900: '#27351f', 950: '#192413',
+            },
+            tsu: { blue: '#00539B', dark: '#00386B' }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body data-page="research" class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1">
+
+    <section class="bg-soil-900 text-white py-12">
+      <div class="max-w-6xl mx-auto px-4 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-300">SPHERE Lab Research</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold">Research Themes &amp; Active Projects</h1>
+        <p class="text-sm sm:text-base text-soil-200 max-w-2xl">
+          Integrating laboratory soil physics, field hydrology, near-surface geophysics, and numerical modeling to protect water quality and build resilient agroecosystems.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-12 space-y-8">
+      <div id="researchList" class="space-y-8"></div>
+
+      <div class="bg-soil-50 border border-soil-200 rounded-2xl p-6 sm:p-8 space-y-2">
+        <h2 class="text-xl font-bold text-soil-950">Open to Collaborations</h2>
+        <p class="text-sm text-soil-900 leading-relaxed">
+          We actively welcome collaborations in soil physical processes, contaminant fate and transport, water and nutrient management, geophysical and sensing methods, sustainable agriculture, and innovative ideas at the soil-water-agriculture nexus.
+        </p>
+        <div class="pt-2">
+          <a href="contact.html" class="inline-block bg-soil-800 hover:bg-soil-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Get in Touch →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/layout.js"></script>
+  <script>
+  document.getElementById("researchList").innerHTML = window.SPHERE_DATA.researchAreas.map((r, i) => `
+    <article id="${r.id}" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-5 bg-soil-100 min-h-[240px] flex items-center justify-center relative ${i % 2 === 1 ? 'lg:order-2' : ''}">
+        <img src="${r.image}" alt="${r.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+        <div style="display:none" class="w-full h-full flex-col items-center justify-center text-soil-800 p-6 text-center">
+          <span class="text-4xl">🔬</span>
+          <span class="text-xs font-mono mt-2">${r.image}</span>
+        </div>
+      </div>
+      <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-soil-700">${r.tag}</span>
+        <h2 class="text-2xl font-bold text-slate-900">${r.title}</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">${r.summary}</p>
+        <div class="pt-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Key Methods &amp; Instrumentation</div>
+          <div class="flex flex-wrap gap-2">
+            ${r.methods.map(m => `<span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-soil-50 text-soil-900 border border-soil-200">${m}</span>`).join("")}
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join("");
+</script>
+</body>
+</html>

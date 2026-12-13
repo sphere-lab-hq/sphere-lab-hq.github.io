@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People | SPHERE Lab — Dr. Felix Ogunmokun</title>
+  <meta name="description" content="Meet Dr. Felix Ogunmokun and the researchers and students of the SPHERE Lab." />
+  <link rel="icon" type="image/png" href="images/sphere-logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            soil: {
+              50: '#f5f7f2', 100: '#e7ede0', 200: '#cfdcc2', 300: '#adc398',
+              400: '#85a36b', 500: '#5f8046', 600: '#496534', 700: '#394f2a',
+              800: '#2f4024', 900: '#27351f', 950: '#192413',
+            },
+            tsu: { blue: '#00539B', dark: '#00386B' }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body data-page="people" class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1">
+
+    <section class="bg-soil-900 text-white py-12">
+      <div class="max-w-6xl mx-auto px-4 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Our Team</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold">People</h1>
+        <p class="text-sm sm:text-base text-soil-200 max-w-2xl">
+          Meet the faculty, graduate researchers, and undergraduate interns driving the SPHERE Lab at Tennessee State University.
+        </p>
+      </div>
+    </section>
+
+    <section id="peopleContainer" class="max-w-6xl mx-auto px-4 py-12 space-y-12"></section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/layout.js"></script>
+  <script>
+  const groups = ["Principal Investigator", "Researchers & Graduate Students", "Undergraduate Researchers"];
+  document.getElementById("peopleContainer").innerHTML = groups.map(grp => {
+    const members = window.SPHERE_DATA.people.filter(p => p.group === grp);
+    if (!members.length) return "";
+    return `
+      <div class="space-y-5">
+        <h2 class="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">${grp}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${members.map(m => `
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col sm:flex-row gap-5 items-start">
+              <div class="w-24 h-24 rounded-2xl overflow-hidden bg-soil-100 text-soil-800 font-bold flex items-center justify-center shrink-0 text-2xl border border-soil-200">
+                <img src="${m.photo}" alt="${m.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+                <div style="display:none" class="w-full h-full items-center justify-center">${m.initials}</div>
+              </div>
+              <div class="space-y-1.5 min-w-0">
+                <h3 class="text-lg font-bold text-slate-900">${m.name}</h3>
+                <div class="text-xs font-bold text-soil-700">${m.role}</div>
+                ${m.email ? `<a href="mailto:${m.email}" class="text-xs text-slate-500 hover:text-soil-800 block">${m.email}</a>` : ""}
+                <p class="text-xs text-slate-600 leading-relaxed pt-1">${m.bio || ""}</p>
+                ${m.links ? `<div class="flex flex-wrap gap-3 pt-1">${m.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="text-xs font-semibold text-soil-700 underline">${l.label} ↗</a>`).join("")}</div>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+</script>
+</body>
+</html>

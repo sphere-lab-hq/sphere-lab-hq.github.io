@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News & Openings | SPHERE Lab — Dr. Felix Ogunmokun</title>
+  <meta name="description" content="Lab news, recent publications, and open graduate/undergraduate positions at the SPHERE Lab." />
+  <link rel="icon" type="image/png" href="images/sphere-logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            soil: {
+              50: '#f5f7f2', 100: '#e7ede0', 200: '#cfdcc2', 300: '#adc398',
+              400: '#85a36b', 500: '#5f8046', 600: '#496534', 700: '#394f2a',
+              800: '#2f4024', 900: '#27351f', 950: '#192413',
+            },
+            tsu: { blue: '#00539B', dark: '#00386B' }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body data-page="news" class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1">
+
+    <section class="bg-soil-900 text-white py-12">
+      <div class="max-w-6xl mx-auto px-4 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Updates &amp; Opportunities</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold">Lab News &amp; Open Positions</h1>
+        <p class="text-sm sm:text-base text-soil-200 max-w-2xl">
+          Recent publications, conference milestones, and opportunities to join the SPHERE Lab.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Latest News</h2>
+        <div id="newsFeed" class="space-y-4"></div>
+      </div>
+
+      <div id="openings" class="lg:col-span-5 space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Open Positions</h2>
+        <div id="openingsList" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/layout.js"></script>
+  <script>
+  document.getElementById("newsFeed").innerHTML = window.SPHERE_DATA.news.map(n => `
+    <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
+      <div class="flex items-center gap-2 text-xs">
+        <span class="font-bold px-2.5 py-0.5 rounded-full bg-soil-100 text-soil-800">${n.tag}</span>
+        <span class="font-mono text-slate-400">${n.date}</span>
+      </div>
+      <h3 class="text-base font-bold text-slate-900">${n.title}</h3>
+      <p class="text-sm text-slate-600 leading-relaxed">${n.summary}</p>
+    </article>
+  `).join("");
+
+  document.getElementById("openingsList").innerHTML = window.SPHERE_DATA.openings.map(o => `
+    <div class="bg-soil-50 rounded-2xl border border-soil-200 p-5 space-y-2">
+      <div class="text-xs font-bold uppercase tracking-wider text-soil-700">${o.area}</div>
+      <h3 class="text-base font-bold text-slate-900">${o.role}</h3>
+      <p class="text-xs text-slate-700 leading-relaxed">${o.description}</p>
+      <a href="mailto:fogunmok@tnstate.edu?subject=SPHERE%20Lab%20Inquiry" class="inline-block text-xs font-bold text-soil-800 underline pt-1">Email Dr. Ogunmokun →</a>
+    </div>
+  `).join("");
+</script>
+</body>
+</html>
