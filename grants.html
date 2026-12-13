@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grants | SPHERE Lab — Dr. Felix Ogunmokun</title>
+  <meta name="description" content="Active and completed research grants and fellowships supporting soil physics, hydrology, and environmental research in the SPHERE Lab at Tennessee State University." />
+  <link rel="icon" type="image/png" href="images/sphere-logo.png" />
+  <style>
+    :root {
+      --brand-50: 239 246 255; --brand-100: 219 234 254; --brand-200: 191 219 254;
+      --brand-300: 147 197 253; --brand-400: 59 130 246; --brand-500: 14 107 196;
+      --brand-600: 0 83 155; --brand-700: 0 69 130; --brand-800: 0 56 107;
+      --brand-900: 0 45 87; --brand-950: 0 31 63;
+    }
+
+    /* 3D Rotating Grant Tiles */
+    .grant-tile {
+      perspective: 1100px;
+      min-height: 290px;
+    }
+    .grant-tile-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .grant-tile:hover .grant-tile-inner,
+    .grant-tile:focus-within .grant-tile-inner,
+    .grant-tile.is-flipped .grant-tile-inner {
+      transform: rotateY(180deg);
+    }
+    .grant-face {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .grant-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: 'rgb(var(--brand-50) / <alpha-value>)',
+              100: 'rgb(var(--brand-100) / <alpha-value>)',
+              200: 'rgb(var(--brand-200) / <alpha-value>)',
+              300: 'rgb(var(--brand-300) / <alpha-value>)',
+              400: 'rgb(var(--brand-400) / <alpha-value>)',
+              500: 'rgb(var(--brand-500) / <alpha-value>)',
+              600: 'rgb(var(--brand-600) / <alpha-value>)',
+              700: 'rgb(var(--brand-700) / <alpha-value>)',
+              800: 'rgb(var(--brand-800) / <alpha-value>)',
+              900: 'rgb(var(--brand-900) / <alpha-value>)',
+              950: 'rgb(var(--brand-950) / <alpha-value>)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body data-page="grants" class="bg-[#FBF4E2] text-slate-800 antialiased min-h-screen flex flex-col">
+  <div id="site-header" class="sticky top-0 z-40"></div>
+  <main class="flex-1">
+
+    <section class="bg-gradient-to-r from-brand-700 via-brand-600 to-brand-500 text-white py-12 border-b-4 border-amber-400">
+      <div class="max-w-6xl mx-auto px-4 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Sponsored Research &amp; Fellowships</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold">Grants</h1>
+        <p class="text-sm sm:text-base text-brand-100 max-w-2xl">
+          Active and completed research awards supporting soil physics, vadose zone hydrology, and agricultural water sustainability. Hover or tap any tile to view project details.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-12 space-y-14">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-amber-300/80 pb-2">
+          <h2 class="text-2xl font-bold text-slate-900">Active</h2>
+          <span id="activeCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></span>
+        </div>
+        <div id="activeGrantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-amber-300/80 pb-2">
+          <h2 class="text-2xl font-bold text-slate-900">Completed</h2>
+          <span id="completedCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200"></span>
+        </div>
+        <div id="completedGrantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/data.js"></script>
+  <script src="assets/layout.js"></script>
+  <script>
+    const D = window.SPHERE_DATA;
+
+    function buildGrantTile(g) {
+      const shortName = g.shortSponsor || g.sponsor;
+      const grantNumHtml = g.grantNumber
+        ? `<div class="pt-1 text-[11px] font-mono text-amber-200">Grant Number: ${g.grantNumber}</div>`
+        : "";
+
+      return `
+        <div class="grant-tile cursor-pointer outline-none" tabindex="0" role="button" aria-label="${g.title.replace(/"/g, '&quot;')} — press or hover for details">
+          <div class="grant-tile-inner">
+            <!-- FRONT FACE: Sponsor Logo + Title -->
+            <div class="grant-face bg-white border border-amber-200/90 ring-1 ring-amber-300/30 shadow-sm p-6 flex flex-col items-center justify-between text-center">
+              <div class="w-full h-28 flex items-center justify-center p-2">
+                ${g.logo ? `
+                  <img src="${g.logo}" alt="${g.sponsor}"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                       class="max-h-24 max-w-[85%] object-contain" />
+                ` : ""}
+                <div style="display:${g.logo ? 'none' : 'flex'}"
+                     class="w-full h-24 rounded-xl bg-brand-50 border border-brand-200/80 flex-col items-center justify-center px-3 text-brand-800">
+                  <span class="font-extrabold text-sm tracking-wide uppercase">${shortName}</span>
+                  ${g.logo ? `<span class="text-[10px] font-mono text-brand-500 mt-1">${g.logo}</span>` : ""}
+                </div>
+              </div>
+
+              <div class="space-y-2 flex-1 flex flex-col justify-center">
+                <h3 class="font-bold text-slate-900 text-sm leading-snug line-clamp-4">${g.title}</h3>
+              </div>
+
+              <div class="pt-3 w-full flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-100">
+                <span class="font-mono font-semibold text-brand-700">${g.period}</span>
+                <span>Details ↻</span>
+              </div>
+            </div>
+
+            <!-- BACK FACE: Full Details (No Amount) -->
+            <div class="grant-face grant-back bg-gradient-to-br from-brand-700 via-brand-800 to-brand-900 text-white border-2 border-amber-400 shadow-lg p-6 flex flex-col justify-between text-left">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">${g.period}</span>
+                  <span class="text-[11px] font-semibold text-brand-200">${g.role}</span>
+                </div>
+                <h3 class="font-bold text-white text-sm leading-snug">${g.title}</h3>
+              </div>
+
+              <div class="space-y-1.5 pt-3 border-t border-white/15 text-xs">
+                <div class="text-brand-200 text-[11px] uppercase tracking-wider font-semibold">Awarded by</div>
+                <div class="font-semibold text-white leading-snug">${g.sponsor}</div>
+                ${grantNumHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const activeGrants = D.grants.filter(g => g.status === "Active");
+    const completedGrants = D.grants.filter(g => g.status !== "Active");
+
+    document.getElementById("activeCount").textContent = `${activeGrants.length} Active`;
+    document.getElementById("completedCount").textContent = `${completedGrants.length} Completed`;
+
+    document.getElementById("activeGrantsGrid").innerHTML = activeGrants.map(buildGrantTile).join("");
+    document.getElementById("completedGrantsGrid").innerHTML = completedGrants.map(buildGrantTile).join("");
+
+    // Support tap-to-flip on mobile/touchscreens and Enter/Space on keyboard
+    document.querySelectorAll(".grant-tile").forEach(tile => {
+      tile.addEventListener("click", () => tile.classList.toggle("is-flipped"));
+      tile.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          tile.classList.toggle("is-flipped");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

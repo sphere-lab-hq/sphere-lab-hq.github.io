@@ -137,81 +137,101 @@ window.SPHERE_DATA = {
   grants: [
     {
       title: "Turning Cover Crops into Revenue: Quantifying the Impacts of Grazing or Haying Cover Crops on Soil Health and Profitability in No-till Systems",
-      sponsor: "USDA SSARE",
+      sponsor: "USDA Southern Sustainable Agriculture Research and Education (SSARE)",
+      shortSponsor: "USDA SSARE",
+      logo: "images/logos/usda-ssare.png",
       role: "Co-PI",
-      amount: "$400,000",
+      grantNumber: "",
       period: "2026 – 2029",
       status: "Active"
     },
     {
       title: "Evaluating Poultry Manure Application in Corn Systems for Agronomic Performance and Environmental Risk",
       sponsor: "Tennessee Corn Promotion Board (TCPB)",
+      shortSponsor: "TCPB",
+      logo: "images/logos/tcpb.png",
       role: "PI",
-      amount: "$30,000",
+      grantNumber: "",
       period: "2026 – 2027",
       status: "Active"
     },
     {
       title: "Decoupling Matrix Repellency from Macropore Flow in Forest Soils with Long-Term Litter Accumulation",
       sponsor: "Grant A. Harris Fellowship (Student-Led)",
+      shortSponsor: "Grant A. Harris",
+      logo: "images/logos/grant-harris.png",
       role: "PI (Mentor)",
-      amount: "$10,000",
+      grantNumber: "",
       period: "2026",
       status: "Active"
     },
     {
       title: "CDFA Fertilizer Research and Education Program (FREP) Research Grant",
-      sponsor: "California Dept. of Food & Agriculture (CDFA – FREP)",
+      sponsor: "California Department of Food and Agriculture (CDFA – FREP)",
+      shortSponsor: "CDFA FREP",
+      logo: "images/logos/cdfa.png",
       role: "Co-PI",
-      amount: "$300,000",
+      grantNumber: "",
       period: "2026 – 2028",
       status: "Active"
     },
     {
-      title: "USDA NRCS CEAP Watershed Assessment Study (Award # NR193A750023C016)",
-      sponsor: "USDA NRCS CEAP",
+      title: "USDA NRCS CEAP Watershed Assessment Study",
+      sponsor: "US Department of Agriculture, Natural Resources Conservation Service (NRCS)",
+      shortSponsor: "USDA NRCS",
+      logo: "images/logos/usda-nrcs.png",
       role: "Senior Personnel",
-      amount: "$800,000",
+      grantNumber: "NR193A750023C016",
       period: "2023 – 2027",
       status: "Active"
     },
     {
       title: "Evaluating the Effects of Conservation Practices on Soil Wettability",
-      sponsor: "TSU Research & Sponsored Program Seed Grant",
+      sponsor: "Tennessee State University Research & Sponsored Programs Seed Grant",
+      shortSponsor: "TSU",
+      logo: "images/logos/tsu.png",
       role: "PI",
-      amount: "$5,000",
+      grantNumber: "",
       period: "2025 – 2026",
       status: "Active"
     },
     {
       title: "Irrigation & Nutrient Management in Processing Tomatoes",
-      sponsor: "California Tomato Research Institute",
+      sponsor: "California Tomato Research Institute (CTRI)",
+      shortSponsor: "CTRI",
+      logo: "images/logos/ctri.png",
       role: "Co-PI",
-      amount: "$21,000",
+      grantNumber: "",
       period: "2024 – 2025",
       status: "Completed"
     },
     {
       title: "ICTP Physics Without Frontiers Roadshow Grant — Solute Transport in Porous Media II",
       sponsor: "Abdus Salam International Centre for Theoretical Physics (ICTP)",
+      shortSponsor: "ICTP",
+      logo: "images/logos/ictp.png",
       role: "PI",
-      amount: "$5,000",
+      grantNumber: "",
       period: "2024",
       status: "Completed"
     },
     {
       title: "Soil & Water Management in Processing Tomatoes",
-      sponsor: "California Tomato Research Institute",
+      sponsor: "California Tomato Research Institute (CTRI)",
+      shortSponsor: "CTRI",
+      logo: "images/logos/ctri.png",
       role: "Co-PI",
-      amount: "$15,000",
+      grantNumber: "",
       period: "2023 – 2024",
       status: "Completed"
     },
     {
       title: "ICTP Physics Without Frontiers Roadshow Grant — Solute Transport in Porous Media I",
       sponsor: "Abdus Salam International Centre for Theoretical Physics (ICTP)",
+      shortSponsor: "ICTP",
+      logo: "images/logos/ictp.png",
       role: "PI",
-      amount: "$5,000",
+      grantNumber: "",
       period: "2022",
       status: "Completed"
     }
