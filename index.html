@@ -6,57 +6,67 @@
   <title>Home | SPHERE Lab — Dr. Felix Ogunmokun</title>
   <meta name="description" content="SPHERE Lab (Soil Physics, Hydrology, and Environmental Research) led by Dr. Felix Ogunmokun at Tennessee State University." />
   <link rel="icon" type="image/png" href="images/sphere-logo.png" />
+  <style>
+    :root {
+      --brand-50: 239 246 255; --brand-100: 219 234 254; --brand-200: 191 219 254;
+      --brand-300: 147 197 253; --brand-400: 59 130 246; --brand-500: 14 107 196;
+      --brand-600: 0 83 155; --brand-700: 0 69 130; --brand-800: 0 56 107;
+      --brand-900: 0 45 87; --brand-950: 0 31 63;
+    }
+  </style>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            soil: {
-              50: '#f5f7f2', 100: '#e7ede0', 200: '#cfdcc2', 300: '#adc398',
-              400: '#85a36b', 500: '#5f8046', 600: '#496534', 700: '#394f2a',
-              800: '#2f4024', 900: '#27351f', 950: '#192413',
-            },
-            tsu: { blue: '#00539B', dark: '#00386B' }
+            brand: {
+              50: 'rgb(var(--brand-50) / <alpha-value>)',
+              100: 'rgb(var(--brand-100) / <alpha-value>)',
+              200: 'rgb(var(--brand-200) / <alpha-value>)',
+              300: 'rgb(var(--brand-300) / <alpha-value>)',
+              400: 'rgb(var(--brand-400) / <alpha-value>)',
+              500: 'rgb(var(--brand-500) / <alpha-value>)',
+              600: 'rgb(var(--brand-600) / <alpha-value>)',
+              700: 'rgb(var(--brand-700) / <alpha-value>)',
+              800: 'rgb(var(--brand-800) / <alpha-value>)',
+              900: 'rgb(var(--brand-900) / <alpha-value>)',
+              950: 'rgb(var(--brand-950) / <alpha-value>)',
+            }
           }
         }
       }
     };
   </script>
 </head>
-<body data-page="home" class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
-  <div id="site-header"></div>
-
+<body data-page="home" class="bg-[#FBF4E2] text-slate-800 antialiased min-h-screen flex flex-col">
+  <div id="site-header" class="sticky top-0 z-40"></div>
   <main class="flex-1">
 
-    <!-- Hero Carousel / Showcase Banner (Inspired by Kisekka Lab) -->
-    <section class="relative bg-soil-900 text-white overflow-hidden">
-      <div class="max-w-6xl mx-auto px-4 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <section class="relative bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 border-b-4 border-amber-400 text-white overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-6 space-y-4">
-          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-soil-700/80 text-soil-100 border border-soil-500/40">
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-brand-700/80 text-brand-100 border border-brand-500/40">
             Tennessee State University • Environmental Sciences
           </div>
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            SPHERE Lab
-          </h1>
-          <p class="text-base sm:text-lg text-soil-100 leading-relaxed">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">SPHERE Lab</h1>
+          <p class="text-base sm:text-lg text-brand-100 leading-relaxed">
             <strong>Soil Physics, Hydrology, and Environmental Research</strong> — linking soil processes to environmental function for water, ecosystems, and people.
           </p>
-          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-soil-100 pt-1">
+          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-brand-100 pt-1">
             <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">q = −K(θ)∇H</span>
             <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">Sₑ = [1 + (αh)ⁿ]⁻ᵐ</span>
             <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">∂C/∂t = −v(∂C/∂x) + D(∂²C/∂x²)</span>
           </div>
           <div class="flex flex-wrap gap-3 pt-2">
-            <a href="research.html" class="bg-white text-soil-900 hover:bg-soil-50 font-semibold px-5 py-2.5 rounded-xl text-sm shadow transition">Explore Research</a>
-            <a href="publications.html" class="bg-soil-700 hover:bg-soil-600 text-white border border-soil-500 font-semibold px-5 py-2.5 rounded-xl text-sm transition">Publications</a>
-            <a href="https://sphere-lab-hq.github.io/courses/" target="_blank" rel="noopener" class="bg-transparent hover:bg-white/10 text-emerald-300 border border-emerald-400/40 font-semibold px-5 py-2.5 rounded-xl text-sm transition">Courses Hub ↗</a>
+            <a href="research.html" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">Explore Research</a>
+            <a href="publications.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-5 py-2.5 rounded-xl text-sm transition">Publications</a>
+            <a href="https://sphere-lab-hq.github.io/courses/" target="_blank" rel="noopener" class="bg-transparent hover:bg-white/10 text-amber-300 border border-amber-400/40 font-semibold px-5 py-2.5 rounded-xl text-sm transition">Courses Hub ↗</a>
           </div>
         </div>
 
-        <!-- Interactive Fieldwork Photo Slider -->
         <div class="lg:col-span-6">
-          <div class="relative rounded-2xl overflow-hidden border-2 border-soil-700 shadow-2xl bg-soil-950 aspect-[16/10]">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-amber-300/80 shadow-2xl bg-brand-800 aspect-[16/10]">
             <div id="heroSlideBox" class="w-full h-full"></div>
             <button id="heroPrev" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-950/85 text-white font-bold flex items-center justify-center transition" aria-label="Previous slide">‹</button>
             <button id="heroNext" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-950/85 text-white font-bold flex items-center justify-center transition" aria-label="Next slide">›</button>
@@ -66,77 +76,71 @@
       </div>
     </section>
 
-    <!-- PI Welcome Section (Matches Kisekka Lab Profile Block) -->
     <section class="max-w-6xl mx-auto px-4 py-12">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="bg-white rounded-2xl border border-amber-200/90 ring-1 ring-amber-300/30 shadow-sm p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <div class="md:col-span-4 flex justify-center">
-          <div class="w-56 h-56 rounded-2xl overflow-hidden border-4 border-soil-100 shadow-md bg-soil-50 flex items-center justify-center">
-            <img src="images/felix-ogunmokun.jpg" alt="Dr. Felix Ogunmokun"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                 class="w-full h-full object-cover" />
-            <div style="display:none" class="w-full h-full flex-col items-center justify-center text-soil-800 p-4 text-center">
+          <div class="w-56 h-56 rounded-2xl overflow-hidden border-4 border-brand-100 shadow-md bg-brand-50 flex items-center justify-center">
+            <img src="images/felix-ogunmokun.jpg" alt="Dr. Felix Ogunmokun" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+            <div style="display:none" class="w-full h-full flex-col items-center justify-center text-brand-800 p-4 text-center">
               <span class="text-5xl font-bold">FO</span>
               <span class="text-xs mt-2 font-mono">images/felix-ogunmokun.jpg</span>
             </div>
           </div>
         </div>
         <div class="md:col-span-8 space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-soil-700">Principal Investigator</div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Dr. Felix Ogunmokun</h2>
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Principal Investigator</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Dr. Felix A. Ogunmokun</h2>
           <p class="text-sm text-slate-700 leading-relaxed">
-            Dr. Felix Ogunmokun is an Assistant Professor of Soil Physics in the Department of Environmental Sciences at Tennessee State University, where he leads the <strong>SPHERE Lab</strong> (Soil Physics, Hydrology, and Environmental Research). His work sits at the intersection of soil physics, hydrology, and agriculture—advancing science that strengthens environmental function and human well-being.
+            Dr. Felix Ogunmokun is an Assistant Professor of Soil Physics in the Department of Environmental Sciences at Tennessee State University, where he leads the <strong>SPHERE Lab</strong>. He earned his Ph.D. in Soil and Water Sciences (2022) and M.Sc. in Environmental Quality Sciences (2017) from The Hebrew University of Jerusalem, and previously served as a Postdoctoral Scholar and Agricultural Water Center Project Manager at the University of California, Davis (2022–2025).
           </p>
           <p class="text-sm text-slate-700 leading-relaxed">
-            Our research examines the fate and transport of contaminants, evaluates conservation and management practices, and develops strategies to optimize water and nutrient use efficiency across agricultural and managed landscapes. We integrate laboratory and field experiments, geophysical and sensor-based methods, and advanced modeling to deliver practical, decision-relevant tools that enhance farm resilience and environmental quality.
+            Our research examines soil water repellency, contaminant and nitrate transport, conservation management practices, and agricultural water sustainability—integrating laboratory soil columns, field instrumentation, near-surface geophysics (ERT/EMI), and vadose zone modeling (HYDRUS, APEX, SWAT+).
           </p>
-          <div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
-            <a href="people.html" class="text-soil-700 hover:text-soil-900 underline">Meet the Full Team →</a>
-            <a href="contact.html" class="text-soil-700 hover:text-soil-900 underline">Collaborate With Us →</a>
+          <div class="pt-2 flex flex-wrap gap-4 text-xs font-bold">
+            <a href="people.html" class="text-brand-700 hover:text-brand-900 underline">Full Bio, CV &amp; Team →</a>
+            <a href="outreach.html" class="text-brand-700 hover:text-brand-900 underline">Active Grants &amp; Outreach →</a>
+            <a href="contact.html" class="text-brand-700 hover:text-brand-900 underline">Collaborate With Us →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Research Highlights Preview -->
     <section class="max-w-6xl mx-auto px-4 pb-10 space-y-5">
       <div class="flex items-end justify-between gap-4">
         <div>
           <h2 class="text-2xl font-bold text-slate-900">Core Research Themes</h2>
-          <p class="text-sm text-slate-600">From pore-scale wettability to field-scale water and nutrient management.</p>
+          <p class="text-sm text-slate-600">From pore-scale wettability to watershed-scale water and nutrient management.</p>
         </div>
-        <a href="research.html" class="text-xs font-bold text-soil-700 hover:text-soil-900">All Research →</a>
+        <a href="research.html" class="text-xs font-bold text-brand-700 hover:text-brand-900">All Research →</a>
       </div>
       <div id="homeResearchGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- Two-Column Academic Showcase: Recent Publications + Openings & News -->
     <section class="max-w-6xl mx-auto px-4 py-8 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
-      <!-- Recent Publications -->
       <div class="lg:col-span-7 space-y-4">
-        <div class="flex items-end justify-between border-b border-slate-200 pb-2">
+        <div class="flex items-end justify-between border-b-2 border-amber-300/80 pb-2">
           <h2 class="text-xl font-bold text-slate-900">Recent Publications</h2>
-          <a href="publications.html" class="text-xs font-bold text-soil-700 hover:text-soil-900">View All →</a>
+          <a href="publications.html" class="text-xs font-bold text-brand-700 hover:text-brand-900">View All →</a>
         </div>
         <div id="homeRecentPubs" class="space-y-3"></div>
       </div>
 
-      <!-- Open Positions & Latest News -->
       <div class="lg:col-span-5 space-y-6">
-        <div class="bg-soil-900 text-white rounded-2xl p-6 shadow-sm space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Join the SPHERE Lab</div>
+        <div class="bg-gradient-to-br from-brand-700 to-brand-600 text-white rounded-2xl p-6 shadow-md border-2 border-amber-300/70 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Join the SPHERE Lab</div>
           <h3 class="text-lg font-bold">Prospective Students &amp; Openings</h3>
-          <p class="text-xs text-soil-200 leading-relaxed">
+          <p class="text-xs text-brand-200 leading-relaxed">
             We welcome inquiries from motivated M.S., Ph.D., and undergraduate students interested in soil physics, vadose zone hydrology, geophysical sensing, and sustainable agricultural water management.
           </p>
-          <a href="news.html#openings" class="inline-block bg-white text-soil-900 hover:bg-soil-50 text-xs font-bold px-4 py-2 rounded-xl transition">
+          <a href="news.html#openings" class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-4 py-2 rounded-xl transition">
             View Open Positions →
           </a>
         </div>
 
         <div class="space-y-3">
-          <div class="flex items-end justify-between border-b border-slate-200 pb-2">
+          <div class="flex items-end justify-between border-b-2 border-amber-300/80 pb-2">
             <h2 class="text-xl font-bold text-slate-900">Latest News</h2>
-            <a href="news.html" class="text-xs font-bold text-soil-700 hover:text-soil-900">All News →</a>
+            <a href="news.html" class="text-xs font-bold text-brand-700 hover:text-brand-900">All News →</a>
           </div>
           <div id="homeNewsList" class="space-y-3"></div>
         </div>
@@ -144,27 +148,21 @@
     </section>
 
   </main>
-
   <div id="site-footer"></div>
-
   <script src="assets/data.js"></script>
   <script src="assets/layout.js"></script>
   <script>
   const D = window.SPHERE_DATA;
-
-  // Hero Slider
   let slideIdx = 0;
   function renderSlide() {
     const s = D.heroSlides[slideIdx];
     document.getElementById("heroSlideBox").innerHTML = `
       <div class="relative w-full h-full">
-        <img src="${s.src}" alt="${s.title}"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-             class="w-full h-full object-cover" />
-        <div style="display:none" class="w-full h-full flex-col items-center justify-center bg-gradient-to-br from-soil-800 to-slate-900 text-soil-200 p-6 text-center">
-          <span class="text-4xl mb-2">🌱💧</span>
+        <img src="${s.src}" alt="${s.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+        <div style="display:none" class="w-full h-full flex-col items-center justify-center bg-gradient-to-br from-brand-700 to-brand-500 text-brand-200 p-6 text-center">
+          <span class="text-4xl mb-2">🌍💧</span>
           <span class="font-bold text-white">${s.title}</span>
-          <span class="text-xs font-mono mt-1 text-soil-300">Add ${s.src}</span>
+          <span class="text-xs font-mono mt-1 text-brand-300">Upload ${s.src}</span>
         </div>
         <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent p-4 pr-20">
           <div class="text-sm font-bold text-white">${s.title}</div>
@@ -182,29 +180,26 @@
   renderSlide();
   setInterval(() => { slideIdx = (slideIdx + 1) % D.heroSlides.length; renderSlide(); }, 6500);
 
-  // Home Research Cards
   document.getElementById("homeResearchGrid").innerHTML = D.researchAreas.map(r => `
-    <a href="research.html#${r.id}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-soil-400 hover:shadow-md transition block space-y-2">
-      <span class="text-[11px] font-bold uppercase tracking-wider text-soil-700">${r.tag}</span>
+    <a href="research.html#${r.id}" class="bg-white rounded-2xl border border-amber-200/90 ring-1 ring-amber-300/30 p-5 shadow-sm hover:border-brand-400 hover:shadow-md transition block space-y-2">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">${r.tag}</span>
       <h3 class="font-bold text-slate-900 text-base">${r.title}</h3>
       <p class="text-xs text-slate-600 leading-relaxed">${r.summary}</p>
     </a>
   `).join("");
 
-  // Recent 4 Publications
-  document.getElementById("homeRecentPubs").innerHTML = D.publications.slice(0, 4).map(p => `
-    <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-      <div class="text-xs font-mono font-bold text-soil-700">${p.year} • <span class="font-sans italic font-semibold">${p.venue}</span></div>
+  document.getElementById("homeRecentPubs").innerHTML = D.publications.filter(p => p.type === "journal").slice(0, 4).map(p => `
+    <div class="bg-white rounded-xl border border-amber-200/90 ring-1 ring-amber-300/25 p-4 shadow-sm">
+      <div class="text-xs font-mono font-bold text-brand-700">${p.year} • <span class="font-sans italic font-semibold">${p.venue}</span></div>
       <div class="font-bold text-slate-900 text-sm mt-1 leading-snug">${p.title}</div>
       <div class="text-xs text-slate-500 mt-1">${p.authors}</div>
     </div>
   `).join("");
 
-  // Latest 3 News Items
   document.getElementById("homeNewsList").innerHTML = D.news.slice(0, 3).map(n => `
-    <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+    <div class="bg-white rounded-xl border border-amber-200/90 ring-1 ring-amber-300/25 p-4 shadow-sm">
       <div class="flex items-center gap-2 text-[11px] mb-1">
-        <span class="font-bold px-2 py-0.5 rounded bg-soil-100 text-soil-800">${n.tag}</span>
+        <span class="font-bold px-2 py-0.5 rounded bg-brand-100 text-brand-800">${n.tag}</span>
         <span class="text-slate-400 font-mono">${n.date}</span>
       </div>
       <div class="font-bold text-slate-900 text-sm">${n.title}</div>
