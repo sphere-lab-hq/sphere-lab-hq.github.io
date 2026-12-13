@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home | SPHERE Lab — Dr. Felix Ogunmokun</title>
   <meta name="description" content="SPHERE Lab (Soil Physics, Hydrology, and Environmental Research) led by Dr. Felix Ogunmokun at Tennessee State University." />
-  <link rel="icon" type="image/png" href="images/sphere-logo.png" />
+    <link rel="icon" type="image/png" href="images/sphere-logo.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
   <style>
     :root {
       --brand-50: 239 246 255; --brand-100: 219 234 254; --brand-200: 191 219 254;
@@ -53,10 +57,11 @@
           <p class="text-base sm:text-lg text-brand-100 leading-relaxed">
             <strong>Soil Physics, Hydrology, and Environmental Research</strong> — linking soil processes to environmental function for water, ecosystems, and people.
           </p>
-          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-brand-100 pt-1">
-            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">q = −K(θ)∇H</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">Sₑ = [1 + (αh)ⁿ]⁻ᵐ</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">∂C/∂t = −v(∂C/∂x) + D(∂²C/∂x²)</span>
+          <div class="flex flex-wrap gap-2 text-xs text-white pt-1">
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 backdrop-blur-sm">$q = -K(\theta)\nabla H$</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 backdrop-blur-sm">$S_e = [1 + (\alpha h)^n]^{-m}$</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 backdrop-blur-sm">$\theta = \frac{V_w}{V_t}$</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 backdrop-blur-sm">$\frac{\partial C}{\partial t} = -v\frac{\partial C}{\partial x} + D\frac{\partial^2 C}{\partial x^2}$</span>
           </div>
           <div class="flex flex-wrap gap-3 pt-2">
             <a href="research.html" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">Explore Research</a>
