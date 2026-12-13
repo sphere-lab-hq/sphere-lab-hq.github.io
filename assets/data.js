@@ -98,27 +98,27 @@ window.SPHERE_DATA = {
 
   researchAreas: [
     {
-      id: "wettability",
-      tag: "Surface Hydrology",
-      title: "Soil Water Repellency & Conservation Management",
-      summary: "Investigating the 'wettability paradox'—how long-term no-till, cover cropping, litter accumulation, and poultry litter alter soil organic matter (SOM) composition, surface hydrophobicity, preferential flow, and infiltration across agricultural and forest ecosystems.",
-      methods: ["Sessile Drop Goniometry", "Water Drop Penetration Time (WDPT)", "ATR-FTIR Spectroscopy", "Surfactant Remediation", "SOM Fractionation (POM / MAOM)"],
+      id: "water-dynamics",
+      tag: "Soil Water Dynamics",
+      title: "Soil Water Dynamics & Water Repellency",
+      summary: "Examining infiltration, preferential and macropore flow, wetting fronts, and soil water repellency across agricultural, conservation, and forest ecosystems—including the 'wettability paradox' under no-till, cover cropping, litter accumulation, and poultry litter, as well as surfactant-based remediation.",
+      methods: ["Water Drop Penetration Time (WDPT)", "Sessile Drop Goniometry", "METER SATURO & Mini Disk Infiltrometers", "Surfactant Remediation", "SOM Fractionation & ATR-FTIR"],
       image: "images/gallery-3.jpg"
     },
     {
-      id: "transport",
-      tag: "Vadose Zone Transport",
-      title: "Contaminant, Nitrate & Solute Transport",
-      summary: "Quantifying water movement, nitrate leaching, salinity, and boron transport in managed landscapes by combining Vadose Zone Monitoring Systems (VMS), suction lysimeters, soil columns, and numerical modeling.",
-      methods: ["Vadose Zone Monitoring Systems (VMS)", "Suction Lysimeters", "Soil Column Experiments", "HYDRUS-1D / APEX / SWAT+"],
+      id: "water-quality",
+      tag: "Water Quality & Conservation",
+      title: "Water Quality & Conservation Practice Effectiveness",
+      summary: "Assessing how conservation management—such as cover cropping, no-till, nutrient and manure application, winter flooding, and buffer/land-use practices—affects nitrate leaching, boron and salinity transport, and subsurface flow pathways from plot to watershed scales.",
+      methods: ["Vadose Zone Monitoring Systems (VMS)", "Suction Lysimeters", "ERT & EMI Geophysics", "HYDRUS-1D / HYDRUS-3D / APEX / SWAT+"],
       image: "images/gallery-5.jpg"
     },
     {
-      id: "geophysics",
-      tag: "Sensing & Geophysics",
-      title: "Near-Surface Hydrogeophysics & Soil Sensing",
-      summary: "Integrating Electrical Resistivity Tomography (ERT), Electromagnetic Induction (EM-38/EMI), eddy covariance, and in-situ soil moisture sensors to image wetting fronts and optimize water and nutrient use efficiency.",
-      methods: ["Electrical Resistivity Tomography (ERT)", "Electromagnetic Induction (EMI / EM-38)", "Eddy Covariance Flux Towers", "Neutron Probe & Teros 12 Sensors"],
+      id: "soil-plant-water",
+      tag: "Soil–Plant–Water Interactions",
+      title: "Soil–Plant–Water Interactions & Ecohydrology",
+      summary: "Investigating root water uptake, evapotranspiration, crop water and nutrient use efficiency, and vegetation and litter controls on subsurface moisture and flow across cropping systems, pastures, and contrasting forest stands.",
+      methods: ["Eddy Covariance Flux Towers", "Multi-Depth Soil Moisture & Weather Arrays", "Vegetation & Litter Cover Studies", "Gap-Filling & Physics-Informed Modeling"],
       image: "images/gallery-6.jpg"
     }
   ],
