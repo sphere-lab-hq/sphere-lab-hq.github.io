@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Outreach &amp; Posters | SPHERE Lab — Dr. Felix Ogunmokun</title>
-  <meta name="description" content="Stakeholder outreach, international field tours, grower workshops, and scientific posters from the SPHERE Lab at Tennessee State University." />
+  <title>Outreach &amp; News | SPHERE Lab — Dr. Felix Ogunmokun</title>
+  <meta name="description" content="Outreach, community engagement, scientific posters, and recent news from the SPHERE Lab at Tennessee State University." />
   <link rel="icon" type="image/png" href="images/sphere-logo.png" />
   <style>
     :root {
@@ -45,20 +45,25 @@
 
     <section class="bg-gradient-to-r from-brand-700 via-brand-600 to-brand-500 text-white py-12 border-b-4 border-amber-400">
       <div class="max-w-6xl mx-auto px-4 space-y-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Stakeholder Impact &amp; Extension</div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold">Outreach &amp; Posters</h1>
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Community Impact &amp; Lab Updates</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold">Outreach &amp; News</h1>
         <p class="text-sm sm:text-base text-brand-100 max-w-2xl">
-          Community engagement, international field tours, and scientific posters translating soil physics into resilient water and land management.
+          Field outreach, stakeholder engagement, scientific posters, and recent milestones from the SPHERE Lab.
         </p>
         <div class="pt-2">
           <a href="grants.html" class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 px-4 py-2 rounded-xl transition shadow-sm">
-            View Sponsored Research Grants →
+            View Grants →
           </a>
         </div>
       </div>
     </section>
 
     <section class="max-w-6xl mx-auto px-4 py-12 space-y-12">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900 border-b-2 border-amber-300/80 pb-2">Latest News</h2>
+        <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+
       <div class="space-y-4">
         <h2 class="text-2xl font-bold text-slate-900 border-b-2 border-amber-300/80 pb-2">Outreach &amp; Engagement</h2>
         <div id="outreachGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
@@ -83,6 +88,18 @@
   <script src="assets/layout.js"></script>
   <script>
   const D = window.SPHERE_DATA;
+
+  document.getElementById("newsGrid").innerHTML = D.news.map(n => `
+    <article class="bg-white rounded-2xl border border-amber-200/90 ring-1 ring-amber-300/30 p-5 shadow-sm space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-bold bg-brand-50 text-brand-800 border border-brand-200">${n.tag}</span>
+        <span class="font-mono font-bold text-amber-600">${n.date}</span>
+      </div>
+      <h3 class="font-bold text-slate-900 text-base leading-snug">${n.title}</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">${n.summary}</p>
+    </article>
+  `).join("");
+
   document.getElementById("outreachGrid").innerHTML = D.outreachActivities.map(o => `
     <div class="bg-white rounded-2xl border border-amber-200/90 ring-1 ring-amber-300/30 p-5 shadow-sm space-y-1.5">
       <div class="text-xs font-mono font-bold text-amber-600">${o.period}</div>

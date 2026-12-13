@@ -46,9 +46,9 @@ window.SPHERE_DATA = {
   ],
 
   education: [
-    { degree: "Ph.D., Soil and Water Sciences", institution: "The Hebrew University of Jerusalem, Israel", year: "2022", note: "Advisor: Prof. Rony Wallach — Dissertation on wetting-agent remediation of water-repellent soils" },
-    { degree: "M.Sc., Environmental Quality Sciences", institution: "The Hebrew University of Jerusalem, Israel", year: "2017", note: "Advisor: Prof. Rony Wallach" },
-    { degree: "B.Tech., Agronomy", institution: "Ladoke Akintola University of Technology (LAUTECH), Nigeria", year: "2010", note: "" }
+    { degree: "Ph.D., Soil and Water Sciences", institution: "The Hebrew University of Jerusalem, Israel", year: "", note: "Advisor: Prof. Rony Wallach — Dissertation on wetting-agent remediation of water-repellent soils" },
+    { degree: "M.Sc., Environmental Quality Sciences", institution: "The Hebrew University of Jerusalem, Israel", year: "", note: "Advisor: Prof. Rony Wallach" },
+    { degree: "B.Tech., Agronomy", institution: "Ladoke Akintola University of Technology (LAUTECH), Nigeria", year: "", note: "" }
   ],
 
   experience: [
@@ -68,12 +68,16 @@ window.SPHERE_DATA = {
 
   service: {
     memberships: [
+      "Incoming Chair, Unsaturated Zone Technical Committee — American Geophysical Union (AGU) (2027 – 2029; 2-year term starting Jan. 2027)",
+      "Associate Editor, Soil Science Society of America Journal (SSSAJ) (Jan. 1, 2027 – Dec. 31, 2029)",
       "American Geophysical Union (AGU) — Technical Committee Member: Soils Processes & Critical Zone; Unsaturated Zone (2022 – Present)",
       "Soil Science Society of America (SSSA) (2024 – Present)",
       "Soil and Water Conservation Society (SWCS) (2024 – Present)",
       "European Geosciences Union (EGU) (2020 – Present)"
     ],
     leadership: [
+      "Incoming Chair, AGU Unsaturated Zone Technical Committee (Starting Jan. 2027, 2-year term)",
+      "Associate Editor, Soil Science Society of America Journal (SSSAJ) (Jan. 1, 2027 – Dec. 31, 2029)",
       "Chair, Postdoctoral Scholars Association, UC Davis (2024 – 2025)",
       "Project Manager, UC Davis Agricultural Water Center — $10M USDA-NIFA SAS Project (2022 – 2025)",
       "Career Development Officer, Postdoctoral Scholars Association, UC Davis (2022 – 2024)",
@@ -352,6 +356,11 @@ window.SPHERE_DATA = {
 
   outreachActivities: [
     {
+      period: "February 2026",
+      title: "Mapping Subsurface Flow Pathways at Fort Negley with Friends of Fort Negley",
+      summary: "Partnered with Friends of Fort Negley to conduct a 95-meter Electrical Resistivity Tomography (ERT) survey along the I-65 roadcut adjacent to St. Cloud Hill in Nashville, TN. Comparing Wenner-Schlumberger, dipole-dipole, and multigradient arrays to depths over 20 meters identified vertical fracture and fault conduits—notably around x = 42–48 m and x = 62–68 m—offering a physically plausible hydrogeological mechanism for how contaminated water could have reached springs and seeps during the Civil War construction of Fort Negley."
+    },
+    {
       period: "2022 – 2025",
       title: "USDA-NIFA SAS: Sustaining Groundwater and Irrigated Agriculture",
       summary: "Organized annual symposiums, workshops, quarterly public newsletters, and stakeholder field days across California, Arizona, and New Mexico."
@@ -409,6 +418,7 @@ window.SPHERE_DATA = {
     { type: "oral", year: 2022, title: "Surfactant application via drippers for water repellent soil remediation enhances agrochemicals leaching through preferential flow pathways", authors: "Ogunmokun, F.A., & Wallach, R.", venue: "European Geosciences Union (EGU), Vienna, Austria" },
 
     // Selected Poster Presentations
+    { type: "poster", year: 2026, title: "Vegetation-Driven Soil Water Repellency and Its Implications for Preferential Flow in Forest Soils", authors: "Kayode, D., Akuley-Amenyenu, A., & Ogunmokun, F.A.", venue: "AGU26 Annual Meeting, San Francisco, CA, USA" },
     { type: "poster", year: 2026, title: "Soil Organic Matter Composition and Management Impacts on Soil Wettability Under Tennessee Cropping Systems (*Student presentation)", authors: "*Kayode, D., Ogunmokun, F.A., Akuley-Amenyenu, A., & Adotey, N.", venue: "CANVAS, Portland, OR, USA" },
     { type: "poster", year: 2026, title: "Does agricultural management drive soil hydrophobicity? Investigating the interplay of tillage, cover crops, and organic amendments (*Student presentation)", authors: "*Kayode, D., Akuley-Amenyenu, A., Gamage, L., Li, J., & Ogunmokun, F.A.", venue: "Tennessee State University Research Symposium, Nashville, TN, USA" },
     { type: "poster", year: 2026, title: "Soil organic matter composition and management impacts on soil wettability in Tennessee cropping systems", authors: "Ogunmokun, F.A., Kayode, D., Akuley-Amenyenu, A., Ayodele, M., Oladeji, S., Hardy, C., & Adotey, N.", venue: "Association of 1890 Biennial Research Symposium, New Orleans, LA, USA" },
@@ -418,6 +428,18 @@ window.SPHERE_DATA = {
   ],
 
   news: [
+    {
+      date: "2027",
+      tag: "Editorial & Leadership",
+      title: "Named Associate Editor for SSSAJ & Incoming Chair of AGU Unsaturated Zone TC",
+      summary: "Beginning January 2027, Dr. Ogunmokun will serve as Associate Editor for the Soil Science Society of America Journal (2027–2029) and lead the AGU Unsaturated Zone Technical Committee (2-year term)."
+    },
+    {
+      date: "Dec. 2026",
+      tag: "AGU26",
+      title: "Awarded AGU Faculty Travel Grant & presented poster at AGU26",
+      summary: "Selected for the 2026 AGU Faculty Travel Grant and presented a poster on vegetation-driven soil water repellency and preferential flow in forest soils (Kayode, Akuley-Amenyenu, & Ogunmokun) at AGU26 in San Francisco."
+    },
     {
       date: "2026",
       tag: "Grant Award",
@@ -446,9 +468,14 @@ window.SPHERE_DATA = {
 
   openings: [
     {
-      role: "Graduate Research Assistants (M.S. / Ph.D.)",
+      role: "Visiting Scholars, Fulbright Scholars & Postdoctoral Fellows (Externally Funded)",
+      area: "Soil Physics, Vadose Zone Hydrology, Contaminant Transport & Hydrogeophysics",
+      description: "The SPHERE Lab welcomes inquiries from visiting researchers, Fulbright scholars, and postdoctoral fellows bringing external or independent funding (such as Fulbright, fellowship, or institutional support) to collaborate on soil water repellency, vadose zone transport, ERT/EMI geophysics, or HYDRUS/APEX/SWAT+ modeling. Interested scholars are invited to reach out to Dr. Ogunmokun with a CV, funding details, and proposed visit timeline."
+    },
+    {
+      role: "Graduate Inquiries (M.S. / Ph.D. — Not Currently Recruiting)",
       area: "Soil Physics, Vadose Zone Hydrology & Hydrogeophysics",
-      description: "Motivated students interested in field experimentation, laboratory soil hydraulics, geophysical sensing (ERT/EMI), or numerical modeling (HYDRUS/APEX/SWAT+) are encouraged to email Dr. Ogunmokun with a CV and brief research statement."
+      description: "We are not currently recruiting funded graduate research assistants, but prospective M.S. and Ph.D. students interested in soil physics, vadose zone hydrology, or hydrogeophysics are welcome to reach out to introduce themselves and share their background and research interests."
     },
     {
       role: "Undergraduate Research Interns (TSU)",
