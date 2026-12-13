@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPHERE Lab — Dr. Felix Ogunmokun | Soil Physics, Hydrology &amp; Environmental Research</title>
+  <meta name="description" content="SPHERE Lab (Soil Physics, Hydrology, and Environmental Research) led by Dr. Felix Ogunmokun at Tennessee State University. Research in vadose zone hydrology, soil water repellency, solute transport, and hydrogeophysics." />
+  <link rel="canonical" href="https://sphere-lab-hq.github.io/" />
+  <link rel="icon" type="image/png" href="images/sphere-logo.png" />
+  <meta property="og:title" content="SPHERE Lab — Dr. Felix Ogunmokun" />
+  <meta property="og:description" content="Linking soil processes to environmental function—for water, ecosystems, and people." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sphere-lab-hq.github.io/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            soil: {
+              50: '#f5f7f2',
+              100: '#e7ede0',
+              200: '#cfdcc2',
+              300: '#adc398',
+              400: '#85a36b',
+              500: '#5f8046',
+              600: '#496534',
+              700: '#394f2a',
+              800: '#2f4024',
+              900: '#27351f',
+              950: '#192413',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-soil-200 selection:text-soil-950">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-soil-900/95 backdrop-blur text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 min-w-0">
+        <img src="images/sphere-logo.png" alt="SPHERE Lab Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain shrink-0" />
+        <div style="display:none" class="w-10 h-10 rounded-full bg-soil-700 border border-soil-500 items-center justify-center text-lg shrink-0">🌱</div>
+        <div class="min-w-0">
+          <div class="font-bold text-base sm:text-lg leading-tight truncate">SPHERE Lab</div>
+          <div class="text-[11px] text-soil-200 truncate">Dr. Felix Ogunmokun</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-soil-100">
+        <a href="#home" class="hover:text-white transition">Home</a>
+        <a href="#people" class="hover:text-white transition">People</a>
+        <a href="#publications" class="hover:text-white transition">Publications</a>
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#teaching" class="hover:text-white transition">Teaching</a>
+        <a href="#outreach" class="hover:text-white transition">Outreach</a>
+        <a href="#gallery" class="hover:text-white transition">Gallery</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+        <a href="https://sphere-lab-hq.github.io/courses/" target="_blank" rel="noopener"
+           class="bg-soil-600 hover:bg-soil-500 text-white px-3 py-1.5 rounded-lg text-xs font-semibold border border-soil-400/40 transition">
+          Courses App ↗
+        </a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-soil-800 text-soil-100 hover:text-white" aria-label="Toggle Menu">
+        ☰
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-soil-950 border-t border-soil-800 px-4 py-3 space-y-2 text-sm">
+      <a href="#home" class="block py-1 text-soil-100 hover:text-white">Home</a>
+      <a href="#people" class="block py-1 text-soil-100 hover:text-white">People</a>
+      <a href="#publications" class="block py-1 text-soil-100 hover:text-white">Publications</a>
+      <a href="#projects" class="block py-1 text-soil-100 hover:text-white">Projects</a>
+      <a href="#teaching" class="block py-1 text-soil-100 hover:text-white">Teaching</a>
+      <a href="#outreach" class="block py-1 text-soil-100 hover:text-white">Outreach</a>
+      <a href="#gallery" class="block py-1 text-soil-100 hover:text-white">Gallery</a>
+      <a href="#contact" class="block py-1 text-soil-100 hover:text-white">Contact</a>
+      <a href="https://sphere-lab-hq.github.io/courses/" target="_blank" rel="noopener" class="block py-1.5 font-semibold text-emerald-300">Courses App ↗</a>
+    </div>
+  </header>
+
+  <!-- HERO / HOME -->
+  <section id="home" class="bg-gradient-to-br from-soil-900 via-soil-800 to-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-8 space-y-5">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-soil-700/70 text-soil-100 border border-soil-500/40">
+          Soil Physics, Hydrology, and Environmental Research
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          SPHERE Lab
+        </h1>
+        <p class="text-lg sm:text-xl text-soil-100 font-medium max-w-2xl">
+          Linking soil processes to environmental function—for water, ecosystems, and people.
+        </p>
+
+        <!-- Soil Physics Equations Strip -->
+        <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs text-soil-100">
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">q = −K(θ)∇H</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">Sₑ = [1 + (αh)ⁿ]⁻ᵐ</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">∂C/∂t = −v(∂C/∂x) + D(∂²C/∂x²)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">θ = Vw / Vt</span>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-3">
+          <a href="#publications" class="bg-white text-soil-900 hover:bg-soil-50 font-semibold px-5 py-2.5 rounded-xl text-sm shadow transition">
+            Explore Publications
+          </a>
+          <a href="https://scholar.google.com/citations?user=_-RU2I8AAAAJ&hl=en" target="_blank" rel="noopener"
+             class="bg-soil-700 hover:bg-soil-600 text-white border border-soil-500 font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+            Google Scholar ↗
+          </a>
+          <a href="https://sphere-lab-hq.github.io/courses/" target="_blank" rel="noopener"
+             class="bg-transparent hover:bg-white/10 text-soil-100 border border-soil-400/50 font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+            Student Courses Hub ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 flex justify-center">
+        <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden border-4 border-soil-600/60 shadow-2xl bg-soil-800 flex items-center justify-center">
+          <img src="images/felix-ogunmokun.jpg" alt="Dr. Felix Ogunmokun"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               class="w-full h-full object-cover" />
+          <div style="display:none" class="w-full h-full flex-col items-center justify-center text-soil-200 text-center p-4">
+            <span class="text-5xl font-bold">FO</span>
+            <span class="text-xs mt-2">Upload images/felix-ogunmokun.jpg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / BIO -->
+  <section class="max-w-6xl mx-auto px-4 py-12">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-3">
+        <h2 class="text-2xl font-bold text-slate-900">Felix Ogunmokun, Ph.D.</h2>
+        <span class="text-sm font-semibold text-soil-700">Assistant Professor of Soil Physics • Tennessee State University</span>
+      </div>
+      <p class="text-slate-700 leading-relaxed">
+        I work at the intersection of soil physics, hydrology, and agriculture, advancing science that strengthens environmental function and human well-being. I lead the <strong>SPHERE Lab</strong> (Soil Physics, Hydrology, and Environmental Research), where we focus on linking soil processes to environmental function—for water, ecosystems, and people.
+      </p>
+      <p class="text-slate-700 leading-relaxed">
+        My research examines the fate and transport of contaminants, evaluates conservation and management practices, and develops strategies to optimize water and nutrient use efficiency across agricultural and managed landscapes. I integrate laboratory and field experiments, geophysical and sensor-based methods, and advanced modeling to deliver practical, decision-relevant tools that enhance farm resilience and environmental quality.
+      </p>
+      <div class="bg-soil-50 border border-soil-200 rounded-xl p-4 text-sm text-soil-900">
+        <strong>Collaborations welcome in:</strong> soil physical processes; contaminant fate and transport; water and nutrient management; geophysical and sensing methods; sustainable agriculture; and innovative ideas at the soil-water-agriculture nexus.
+      </div>
+    </div>
+  </section>
+
+  <!-- PEOPLE -->
+  <section id="people" class="max-w-6xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">People</h2>
+      <p class="text-sm text-slate-600 mt-1">Researchers and students in the SPHERE Lab.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4">
+        <div class="w-14 h-14 rounded-full bg-soil-100 text-soil-800 font-bold flex items-center justify-center shrink-0 text-lg">FO</div>
+        <div class="min-w-0">
+          <h3 class="font-bold text-slate-900">Felix Ogunmokun, Ph.D.</h3>
+          <p class="text-xs font-semibold text-soil-700">Principal Investigator | Assistant Professor of Soil Physics</p>
+          <a href="mailto:fogunmok@tnstate.edu" class="text-xs text-slate-500 hover:text-soil-700 block mt-1">fogunmok@tnstate.edu</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4">
+        <div class="w-14 h-14 rounded-full bg-soil-100 text-soil-800 font-bold flex items-center justify-center shrink-0 text-lg">AA</div>
+        <div class="min-w-0">
+          <h3 class="font-bold text-slate-900">A. Akuley-Amenyenu</h3>
+          <p class="text-xs font-semibold text-soil-700">Lab Member / Researcher</p>
+          <a href="mailto:aakuley@tnstate.edu" class="text-xs text-slate-500 hover:text-soil-700 block mt-1">aakuley@tnstate.edu</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4">
+        <div class="w-14 h-14 rounded-full bg-soil-100 text-soil-800 font-bold flex items-center justify-center shrink-0 text-lg">DK</div>
+        <div class="min-w-0">
+          <h3 class="font-bold text-slate-900">D. Kayode</h3>
+          <p class="text-xs font-semibold text-soil-700">Graduate Researcher</p>
+          <a href="mailto:dkayode@my.tnstate.edu" class="text-xs text-slate-500 hover:text-soil-700 block mt-1">dkayode@my.tnstate.edu</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4">
+        <div class="w-14 h-14 rounded-full bg-soil-100 text-soil-800 font-bold flex items-center justify-center shrink-0 text-lg">CH</div>
+        <div class="min-w-0">
+          <h3 class="font-bold text-slate-900">Chaz Hardy</h3>
+          <p class="text-xs font-semibold text-soil-700">Undergraduate Student Intern</p>
+          <a href="mailto:chardy12@my.tnstate.edu" class="text-xs text-slate-500 hover:text-soil-700 block mt-1">chardy12@my.tnstate.edu</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4">
+        <div class="w-14 h-14 rounded-full bg-soil-100 text-soil-800 font-bold flex items-center justify-center shrink-0 text-lg">AL</div>
+        <div class="min-w-0">
+          <h3 class="font-bold text-slate-900">Anthony Lucas</h3>
+          <p class="text-xs font-semibold text-soil-700">Undergraduate Student Intern</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications" class="max-w-6xl mx-auto px-4 py-10 space-y-5">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Publications</h2>
+        <p class="text-sm text-slate-600 mt-1">Peer-reviewed journal articles and conference presentations.</p>
+      </div>
+      <a href="https://scholar.google.com/citations?user=_-RU2I8AAAAJ&hl=en" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-1.5 text-xs font-semibold bg-soil-800 hover:bg-soil-900 text-white px-4 py-2 rounded-xl transition">
+        Full Google Scholar Profile ↗
+      </a>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="inline-flex rounded-xl bg-white border border-slate-200 p-1 text-xs font-semibold">
+        <button data-pub-filter="all" class="pub-filter-btn px-3 py-1.5 rounded-lg bg-soil-800 text-white">All</button>
+        <button data-pub-filter="journal" class="pub-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Journal Articles</button>
+        <button data-pub-filter="conference" class="pub-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Conference Abstracts</button>
+      </div>
+      <input id="pubSearch" type="search" placeholder="Filter by keyword, journal, or year..."
+             class="flex-1 min-w-[220px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:ring-2 focus:ring-soil-500 outline-none" />
+    </div>
+
+    <div id="pubList" class="space-y-3"></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="max-w-6xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Active Projects</h2>
+      <p class="text-sm text-slate-600 mt-1">Field, laboratory, and modeling research across soil and water systems.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-soil-700">Surface Hydrology</span>
+        <h3 class="text-lg font-bold text-slate-900">Soil Water Repellency &amp; Conservation Management</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Evaluating how no-till, cover cropping, and poultry litter alter soil organic matter composition, contact angle, water drop penetration time (WDPT), and infiltration across Tennessee cropping systems.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-soil-700">Vadose Zone Transport</span>
+        <h3 class="text-lg font-bold text-slate-900">Nitrate &amp; Solute Transport in Managed Landscapes</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Combining suction lysimeters, undisturbed soil column experiments, and vadose zone modeling to quantify water movement and nutrient leaching under diverse fertilizer and irrigation regimes.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-soil-700">Sensing &amp; Geophysics</span>
+        <h3 class="text-lg font-bold text-slate-900">Near-Surface Hydrogeophysics &amp; Soil Sensing</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Integrating Electrical Resistivity Tomography (ERT), Electromagnetic Induction (EMI), and in-situ soil moisture sensors with machine learning to characterize subsurface water dynamics.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHING -->
+  <section id="teaching" class="max-w-6xl mx-auto px-4 py-10 space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Teaching</h2>
+        <p class="text-sm text-slate-600 mt-1">Undergraduate and graduate courses in soil science and environmental physics.</p>
+      </div>
+      <a href="https://sphere-lab-hq.github.io/courses/" target="_blank" rel="noopener"
+         class="text-xs font-semibold bg-soil-700 hover:bg-soil-800 text-white px-4 py-2 rounded-xl transition">
+        Open SPHERE Courses Hub ↗
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-soil-700">AGSC 2200</div>
+          <h3 class="text-lg font-bold text-slate-900">Fundamentals of Soil Science</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Introduces students to soils as natural systems supporting plant growth, water movement, nutrient cycling, and environmental quality through lectures, labs, and field exercises.
+          </p>
+        </div>
+        <a href="https://sphere-lab-hq.github.io/courses/?course=agsc2200-sp27" target="_blank" rel="noopener"
+           class="text-xs font-semibold text-soil-700 hover:text-soil-900">
+          Course Attendance &amp; Polls →
+        </a>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-soil-700">AGSC 4230</div>
+          <h3 class="text-lg font-bold text-slate-900">Soil and Water Conservation</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Explores how soils, water, and land management interact in agricultural and urban landscapes, emphasizing runoff, erosion control, infiltration, and conservation planning for Tennessee conditions.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-soil-700">AGSC 5700</div>
+          <h3 class="text-lg font-bold text-slate-900">Environmental Soil Physics</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Graduate course examining the physical processes governing the movement and storage of water, air, heat, and solutes in soils—combining theory, data interpretation, and applied problem solving.
+          </p>
+        </div>
+        <a href="https://sphere-lab-hq.github.io/courses/?course=agsc5700-fa27" target="_blank" rel="noopener"
+           class="text-xs font-semibold text-soil-700 hover:text-soil-900">
+          Course Attendance &amp; Polls →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTREACH -->
+  <section id="outreach" class="max-w-6xl mx-auto px-4 py-10 space-y-4">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Outreach &amp; Posters</h2>
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2">
+      <h3 class="font-bold text-slate-900">Conservation Management &amp; Soil Wettability in Tennessee Cropping Systems</h3>
+      <p class="text-xs text-slate-500">F.A. Ogunmokun, D. Kayode, A. Akuley-Amenyenu, M. Ayodele, S. Oladeji, C. Hardy &amp; N. Adotey</p>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Investigating the "wettability paradox" where long-term no-till and cover cropping increase soil organic matter while altering surface hydrophobicity (WDPT, contact angle, and ATR-FTIR chemical fingerprinting). Supported by USDA-NIFA Centers of Excellence at 1890 Institutions (Award No. 2022-38427-37307).
+      </p>
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY -->
+  <section id="gallery" class="max-w-6xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Photo Gallery</h2>
+      <p class="text-sm text-slate-600 mt-1">SPHERE Lab fieldwork, instrumentation, and laboratory experiments (2026).</p>
+    </div>
+
+    <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4">
+    <button id="closeLightbox" class="absolute top-4 right-5 text-white text-3xl font-bold hover:text-soil-300" aria-label="Close">×</button>
+    <div class="max-w-4xl w-full space-y-3 text-center">
+      <img id="lightboxImg" src="" alt="" class="max-h-[80vh] mx-auto rounded-xl shadow-2xl object-contain" />
+      <p id="lightboxCaption" class="text-sm text-slate-200 font-medium"></p>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 py-10 pb-16">
+    <div class="bg-soil-900 text-white rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+      <div class="space-y-2">
+        <h2 class="text-2xl font-bold">Contact &amp; Office</h2>
+        <p class="text-sm text-soil-200">
+          Room 204H, Farrell-Westbrook Agricultural Complex (The Barn)<br />
+          3500 John A Merritt Blvd, Nashville, TN 37209<br />
+          Department of Environmental Sciences, Tennessee State University
+        </p>
+      </div>
+      <div class="space-y-2 text-sm md:text-right">
+        <div><strong>Email:</strong> <a href="mailto:fogunmok@tnstate.edu" class="underline text-soil-200 hover:text-white">fogunmok@tnstate.edu</a></div>
+        <div><strong>Phone:</strong> (615) 963-5119</div>
+        <div class="pt-2 flex flex-wrap md:justify-end gap-3 text-xs">
+          <a href="https://scholar.google.com/citations?user=_-RU2I8AAAAJ&hl=en" target="_blank" rel="noopener" class="underline text-soil-200 hover:text-white">Google Scholar</a>
+          <a href="https://github.com/sphere-lab-hq" target="_blank" rel="noopener" class="underline text-soil-200 hover:text-white">GitHub</a>
+          <a href="https://sphere-lab-hq.github.io/courses/" target="_blank" rel="noopener" class="underline text-soil-200 hover:text-white">Courses App</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    © <span id="yr"></span> SPHERE Lab — Soil Physics, Hydrology, and Environmental Research Lab.
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    document.getElementById("mobileMenuBtn").onclick = () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    };
+
+    const PUBLICATIONS = [
+      {
+        type: "journal",
+        year: 2026,
+        title: "Agronomic, Nitrogen Use, and Economic Efficiency of Winter Wheat (Triticum aestivum L.) Under Variable-Rate Versus Uniform Nitrogen Fertilization",
+        authors: "J.N. Oppong, C.E. Akumu, F. Ogunmokun, S. Anyanwu, C. Hardy",
+        venue: "Agriculture 16(3), 295"
+      },
+      {
+        type: "journal",
+        year: 2026,
+        title: "Pathways to resilient agricultural water management through contrasting governance systems in California and South Korea",
+        authors: "J. Do, W.H. Nam, E.M. Hong, M.G. Jeon, D.H. Yoon, F.A. Ogunmokun, I. Kisekka",
+        venue: "Scientific Reports"
+      },
+      {
+        type: "journal",
+        year: 2024,
+        title: "Effect of surfactant surface and interfacial tension reduction on infiltration into hydrophobic porous media",
+        authors: "F.A. Ogunmokun, R. Wallach",
+        venue: "Geoderma 441, 116735"
+      },
+      {
+        type: "journal",
+        year: 2024,
+        title: "Assessing the impact of recycled water reuse on infiltration and soil structure",
+        authors: "U. Aldughaishi, S.R. Grattan, F. Nicolas, S.R. Peddinti, C. Bonfil, F. Ogunmokun, et al.",
+        venue: "Geoderma 452, 117103"
+      },
+      {
+        type: "journal",
+        year: 2024,
+        title: "Evaluating a novel radio frequency-based soil moisture sensor under saline and imperfect installation",
+        authors: "A. Guerra, F. Nicolas, S.R. Peddinti, F. Ogunmokun, I. Kisekka",
+        venue: "Journal of Natural Resources and Agricultural Ecosystems 2(3), 119–128"
+      },
+      {
+        type: "journal",
+        year: 2023,
+        title: "Assessing salinity impacts on crop yield and economic returns in the Central Valley",
+        authors: "F. Nicolas, T. Kamai, A. Ben-Gal, J. Ochoa-Brito, A. Daccache, F. Ogunmokun, et al.",
+        venue: "Agricultural Water Management 287, 108463"
+      },
+      {
+        type: "journal",
+        year: 2022,
+        title: "Does biochar affect soil wettability and flow pattern?",
+        authors: "Z. Liu, F.A. Ogunmokun, R. Wallach",
+        venue: "Geoderma 417, 115826"
+      },
+      {
+        type: "journal",
+        year: 2021,
+        title: "Remediating the adverse effects of treated wastewater irrigation by repeated on-surface surfactant application",
+        authors: "F.A. Ogunmokun, R. Wallach",
+        venue: "Water Resources Research 57(6), e2020WR029429"
+      },
+      {
+        type: "journal",
+        year: 2020,
+        title: "The influence of surfactant-application method on the effectiveness of water-repellent soil remediation",
+        authors: "F.A. Ogunmokun, Z. Liu, R. Wallach",
+        venue: "Geoderma 362, 114081"
+      },
+      {
+        type: "journal",
+        year: 2015,
+        title: "Evaluation of Butachlor Persistence and its Effect on Microbial Population in Southern Guinea Savannah, Ogbomoso, Nigeria",
+        authors: "G.O. Adesina, K.A. Adelasoye, F.A. Ogunmokun",
+        venue: "Advances in Environmental Biology 9(14), 62–66"
+      },
+      {
+        type: "journal",
+        year: 2015,
+        title: "Survey of earthen fish ponds for aquatic weed problems in selected states of Southwestern Nigeria",
+        authors: "G.O. Adesina, K.A. Adelasoye, F.A. Ogunmokun",
+        venue: "American-Eurasian Journal of Sustainable Agriculture, 7–14"
+      },
+      {
+        type: "conference",
+        year: 2025,
+        title: "Environmental Vadose Zone Hydrology: Physical and Biogeochemical Processes Across Scales",
+        authors: "Y. Meheust, C. Garing, F. Ogunmokun",
+        venue: "AGU Fall Meeting (AGU25), H13S"
+      },
+      {
+        type: "conference",
+        year: 2024,
+        title: "Assessing the effect of irrigation and fertilization practices on nonpoint source nitrate leaching into groundwater",
+        authors: "F. Ogunmokun, S. Jordan, P. Brown, T. Harter, I. Kisekka",
+        venue: "AGU Fall Meeting Abstracts 2024, H34A-08"
+      },
+      {
+        type: "conference",
+        year: 2024,
+        title: "Assessing the Effectiveness of Conservation Practices for Mitigating Nitrate Leaching to Groundwater in the Central Valley of California",
+        authors: "F.A. Ogunmokun, S. Jordan, C. Bonfil, C. Armstrong, D. McMenomey, et al.",
+        venue: "ASA, CSSA, SSSA International Annual Meeting"
+      },
+      {
+        type: "conference",
+        year: 2023,
+        title: "Assessing the Effectiveness of Winter Flooding in Leaching Boron out of the Root Zone of Almond Orchards",
+        authors: "F. Ogunmokun, G.K. Osterman, F. Nicolas, X. Li, M. Zapata, I. Kisekka",
+        venue: "AGU Fall Meeting Abstracts 2023, H11U-1509"
+      }
+    ];
+
+    const GALLERY_PHOTOS = [
+      { src: "images/gallery-1.jpg", caption: "SPHERE Lab team during 2026 forest soils field campaign" },
+      { src: "images/gallery-2.jpg", caption: "Deep soil coring and profile sampling in the field" },
+      { src: "images/gallery-3.jpg", caption: "Collecting undisturbed surface soil cores from agricultural plots" },
+      { src: "images/gallery-4.jpg", caption: "Sample processing and cold storage in the field" },
+      { src: "images/gallery-5.jpg", caption: "Suction lysimeters installed in corn experimental plots" },
+      { src: "images/gallery-6.jpg", caption: "Repacked soil columns for laboratory solute transport experiments" }
+    ];
+
+    let activeFilter = "all";
+    const pubList = document.getElementById("pubList");
+    const pubSearch = document.getElementById("pubSearch");
+
+    function renderPubs() {
+      const q = (pubSearch.value || "").toLowerCase().trim();
+      const filtered = PUBLICATIONS.filter((p) => {
+        if (activeFilter !== "all" && p.type !== activeFilter) return false;
+        if (!q) return true;
+        return `${p.title} ${p.authors} ${p.venue} ${p.year}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        pubList.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">No matching publications found.</div>`;
+        return;
+      }
+
+      pubList.innerHTML = filtered.map((p) => `
+        <article class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm hover:border-soil-300 transition">
+          <div class="flex flex-wrap items-center gap-2 text-xs mb-1">
+            <span class="font-mono font-bold px-2 py-0.5 rounded bg-soil-100 text-soil-800">${p.year}</span>
+            <span class="font-semibold px-2 py-0.5 rounded ${p.type === "journal" ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-600"}">
+              ${p.type === "journal" ? "Journal Article" : "Conference Abstract"}
+            </span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${p.title}</h3>
+          <p class="text-xs text-slate-600 mt-1">${p.authors}</p>
+          <p class="text-xs font-semibold text-soil-700 mt-0.5 italic">${p.venue}</p>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".pub-filter-btn").forEach((btn) => {
+      btn.onclick = () => {
+        activeFilter = btn.dataset.pubFilter;
+        document.querySelectorAll(".pub-filter-btn").forEach((b) => {
+          b.className = "pub-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900";
+        });
+        btn.className = "pub-filter-btn px-3 py-1.5 rounded-lg bg-soil-800 text-white";
+        renderPubs();
+      };
+    });
+    pubSearch.oninput = renderPubs;
+    renderPubs();
+
+    // Photo Gallery + Lightbox
+    const galleryGrid = document.getElementById("galleryGrid");
+    const modal = document.getElementById("lightboxModal");
+    const modalImg = document.getElementById("lightboxImg");
+    const modalCaption = document.getElementById("lightboxCaption");
+
+    galleryGrid.innerHTML = GALLERY_PHOTOS.map((photo, idx) => `
+      <figure class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer group" data-gallery-idx="${idx}">
+        <div class="aspect-[4/3] bg-soil-50 overflow-hidden flex items-center justify-center relative">
+          <img src="${photo.src}" alt="${photo.caption}"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div style="display:none" class="w-full h-full flex-col items-center justify-center text-soil-700 text-center p-4">
+            <span class="text-2xl">📷</span>
+            <span class="text-xs font-mono mt-1">Upload ${photo.src}</span>
+          </div>
+        </div>
+        <figcaption class="p-3.5 text-xs text-slate-600 font-medium">${photo.caption}</figcaption>
+      </figure>
+    `).join("");
+
+    galleryGrid.querySelectorAll("[data-gallery-idx]").forEach((card) => {
+      card.onclick = () => {
+        const photo = GALLERY_PHOTOS[Number(card.dataset.galleryIdx)];
+        modalImg.src = photo.src;
+        modalImg.alt = photo.caption;
+        modalCaption.textContent = photo.caption;
+        modal.classList.remove("hidden");
+      };
+    });
+
+    document.getElementById("closeLightbox").onclick = () => modal.classList.add("hidden");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.add("hidden"); };
+  </script>
+</body>
+</html>
