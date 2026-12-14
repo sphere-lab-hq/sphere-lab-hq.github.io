@@ -169,7 +169,8 @@ window.SPHERE_DATA = {
       logo: "images/logos/tcpb.png",
       role: "PI",
       grantNumber: "",
-      period: "2026 – 2027",
+      period: "2026",
+      endDate: "2026-12-31",
       status: "Active"
     },
     {
