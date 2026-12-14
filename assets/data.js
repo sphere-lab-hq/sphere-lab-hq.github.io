@@ -111,27 +111,31 @@ window.SPHERE_DATA = {
 
   researchAreas: [
     {
-      id: "water-dynamics",
-      tag: "Soil Water Dynamics",
-      title: "Soil Water Dynamics & Water Repellency",
-      summary: "Examining infiltration, preferential and macropore flow, wetting fronts, and soil water repellency across agricultural, conservation, and forest ecosystems—including the 'wettability paradox' under no-till, cover cropping, litter accumulation, and poultry litter, as well as surfactant-based remediation.",
-      methods: ["Water Drop Penetration Time (WDPT)", "Sessile Drop Goniometry", "METER SATURO & Mini Disk Infiltrometers", "Surfactant Remediation", "SOM Fractionation & ATR-FTIR"],
+      id: "soil-health",
+      tag: "Soil Physics & Conservation",
+      title: "Soil Hydro-Physical Health & Wettability",
+      summary: "Evaluating how agricultural conservation practices and land-use management shape soil hydro-physical health. We study how soil structure, organic matter, and surface wettability govern infiltration, water retention, and subsurface flow pathways across managed and natural landscapes.",
       image: "images/gallery-3.jpg"
     },
     {
-      id: "water-quality",
-      tag: "Water Quality & Conservation",
-      title: "Water Quality & Conservation Practice Effectiveness",
-      summary: "Assessing how conservation management—such as cover cropping, no-till, nutrient and manure application, winter flooding, and buffer/land-use practices—affects nitrate leaching, boron and salinity transport, and subsurface flow pathways from plot to watershed scales.",
-      methods: ["Vadose Zone Monitoring Systems (VMS)", "Suction Lysimeters", "ERT & EMI Geophysics", "HYDRUS-1D / HYDRUS-3D / APEX / SWAT+"],
+      id: "contaminants",
+      tag: "Contaminant Hydrology",
+      title: "Agricultural & Emerging Contaminants in the Vadose Zone",
+      summary: "Investigating the transport, retention, and groundwater-leaching risk of agricultural and emerging contaminants—such as nutrients, salinity, agrochemicals, and trace organic pollutants—moving through the unsaturated zone. Using field lysimetry, sensor networks, and laboratory experiments, we assess how land management can protect soil and water quality.",
       image: "images/gallery-5.jpg"
     },
     {
-      id: "soil-plant-water",
-      tag: "Soil–Plant–Water Interactions",
-      title: "Soil–Plant–Water Interactions & Ecohydrology",
-      summary: "Investigating root water uptake, evapotranspiration, crop water and nutrient use efficiency, and vegetation and litter controls on subsurface moisture and flow across cropping systems, pastures, and contrasting forest stands.",
-      methods: ["Eddy Covariance Flux Towers", "Multi-Depth Soil Moisture & Weather Arrays", "Vegetation & Litter Cover Studies", "Gap-Filling & Physics-Informed Modeling"],
+      id: "hydrogeophysics",
+      tag: "Hydrogeophysics",
+      title: "Near-Surface Hydrogeophysics",
+      summary: "Applying non-invasive geophysical imaging to visualize subsurface moisture dynamics, salinity distribution, and preferential flow pathways across field scales. By integrating geophysical observations with ground-based monitoring, we bridge the gap between point measurements and landscape-scale hydrology.",
+      image: "images/gallery-2.jpg"
+    },
+    {
+      id: "modeling",
+      tag: "Modeling & Data Science",
+      title: "Vadose Zone Modeling & Data-Driven Hydrology",
+      summary: "Combining first-principles physical modeling with modern data-driven approaches to simulate water flow, solute transport, and soil–climate dynamics across scales. Our work translates complex field and laboratory observations into predictive tools for sustainable land and water management.",
       image: "images/gallery-6.jpg"
     }
   ],
