@@ -132,7 +132,7 @@ window.SPHERE_DATA = {
       title: "Near-Surface Hydrogeophysics",
       summary: "Applying non-invasive geophysical imaging to visualize subsurface moisture dynamics, salinity distribution, and preferential flow pathways across field scales. By integrating geophysical observations with ground-based monitoring, we bridge the gap between point measurements and landscape-scale hydrology.",
       methods: [],
-      image: "images/research-hydrogeophysics.jpg"
+      image: "images/research-hydrogeophysics.jpeg"
     },
     {
       id: "modeling",
