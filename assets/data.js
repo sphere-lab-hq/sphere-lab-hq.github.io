@@ -481,16 +481,14 @@ window.SPHERE_DATA = {
   ],
 
   socialPosts: [
-    // Add LinkedIn posts here with `social: true` so they can surface under News
-    // Example:
-    // {
-    //   date: "Dec. 2026",
-    //   tag: "LinkedIn",
-    //   title: "Post title or summary",
-    //   summary: "Short summary or takeaway from your LinkedIn post.",
-    //   url: "https://www.linkedin.com/posts/...",
-    //   social: true
-    // }
+    {
+      date: "Dec. 2026",
+      tag: "LinkedIn • AGU26",
+      title: "Convening AGU26 Sessions: Environmental Vadose Zone Hydrology Across Scales (H41D, H42C, H43H)",
+      summary: "Primary convener for three AGU26 sessions in San Francisco covering unsaturated flow and transport, recharge, biogeochemical cycling, and multi-scale heterogeneity across lab, field, geophysical, and modeling studies—co-convened with Lazaro Perez, Behzad Ghanbarian, Tiantian Zhou, and Kashif Mahmud.",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7534771054926344192/",
+      social: true
+    }
   ],
 
   openings: [
