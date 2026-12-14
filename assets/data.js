@@ -58,6 +58,7 @@ window.SPHERE_DATA = {
   ],
 
   awards: [
+    { year: "2026", title: "AGU Faculty Travel Grant", news: true, summary: "Selected for the 2026 AGU Faculty Travel Grant and presented a poster on vegetation-driven soil water repellency and preferential flow in forest soils (Kayode, Akuley-Amenyenu, & Ogunmokun) at AGU26 in San Francisco." },
     { year: "2024 – 2025", title: "Emerging Leader, Soil and Water Conservation Society (SWCS)" },
     { year: "2024", title: "UC Davis Postdoctoral Travel Award" },
     { year: "2022", title: "Hebrew University of Jerusalem Travel Award" },
@@ -67,16 +68,28 @@ window.SPHERE_DATA = {
   ],
 
   service: {
+    appointments: [
+      {
+        title: "Chair, Unsaturated Zone Technical Committee — American Geophysical Union (AGU)",
+        period: "Jan. 2027 – Dec. 2028 (2-year term)",
+        news: true,
+        summary: "Two-year term beginning January 2027 leading the AGU Unsaturated Zone Technical Committee."
+      },
+      {
+        title: "Associate Editor, Soil Science Society of America Journal (SSSAJ)",
+        period: "Jan. 1, 2027 – Dec. 31, 2029",
+        news: true,
+        summary: "Three-year editorial board appointment beginning January 1, 2027 for the Soil Science Society of America Journal."
+      }
+    ],
     memberships: [
-      "Incoming Chair, Unsaturated Zone Technical Committee — American Geophysical Union (AGU) (2027 – 2029; 2-year term starting Jan. 2027)",
-      "Associate Editor, Soil Science Society of America Journal (SSSAJ) (Jan. 1, 2027 – Dec. 31, 2029)",
       "American Geophysical Union (AGU) — Technical Committee Member: Soils Processes & Critical Zone; Unsaturated Zone (2022 – Present)",
       "Soil Science Society of America (SSSA) (2024 – Present)",
       "Soil and Water Conservation Society (SWCS) (2024 – Present)",
       "European Geosciences Union (EGU) (2020 – Present)"
     ],
     leadership: [
-      "Incoming Chair, AGU Unsaturated Zone Technical Committee (Starting Jan. 2027, 2-year term)",
+      "Chair, AGU Unsaturated Zone Technical Committee (Jan. 2027 – Dec. 2028; 2-year term)",
       "Associate Editor, Soil Science Society of America Journal (SSSAJ) (Jan. 1, 2027 – Dec. 31, 2029)",
       "Chair, Postdoctoral Scholars Association, UC Davis (2024 – 2025)",
       "Project Manager, UC Davis Agricultural Water Center — $10M USDA-NIFA SAS Project (2022 – 2025)",
@@ -466,6 +479,19 @@ window.SPHERE_DATA = {
     }
   ],
 
+  socialPosts: [
+    // Add LinkedIn posts here with `social: true` so they can surface under News
+    // Example:
+    // {
+    //   date: "Dec. 2026",
+    //   tag: "LinkedIn",
+    //   title: "Post title or summary",
+    //   summary: "Short summary or takeaway from your LinkedIn post.",
+    //   url: "https://www.linkedin.com/posts/...",
+    //   social: true
+    // }
+  ],
+
   openings: [
     {
       role: "Visiting Scholars, Fulbright Scholars & Postdoctoral Fellows (Externally Funded)",
@@ -492,4 +518,80 @@ window.SPHERE_DATA = {
     { src: "images/gallery-5.jpg", category: "Equipment", year: "2026", caption: "Suction lysimeters installed in corn experimental plots" },
     { src: "images/gallery-6.jpg", category: "Lab", year: "2026", caption: "Repacked soil columns for laboratory solute transport experiments" }
   ]
+};
+
+
+// Automatic News Derivation Helper (Single Source of Truth)
+window.getSphereNewsFeed = function () {
+  const D = window.SPHERE_DATA || {};
+  const feed = [];
+
+  (D.news || []).forEach(n => {
+    feed.push({
+      date: n.date || "",
+      tag: n.tag || "Lab Update",
+      title: n.title,
+      summary: n.summary || "",
+      sourceType: "news"
+    });
+  });
+
+  ((D.service && D.service.appointments) || []).forEach(appt => {
+    if (typeof appt === "object" && appt.news) {
+      feed.push({
+        date: appt.period || "2027",
+        tag: "Appointment",
+        title: appt.title,
+        summary: appt.summary || appt.period || "",
+        sourceType: "appointment"
+      });
+    }
+  });
+
+  (D.awards || []).forEach(aw => {
+    if (typeof aw === "object" && aw.news) {
+      feed.push({
+        date: aw.year || "",
+        tag: "Award",
+        title: aw.title,
+        summary: aw.summary || `${aw.title} (${aw.year}).`,
+        sourceType: "award"
+      });
+    }
+  });
+
+  (D.publications || []).forEach(pub => {
+    if (pub.newAlert || pub.isNew) {
+      feed.push({
+        date: String(pub.year || ""),
+        tag: "New Publication",
+        title: pub.title,
+        summary: `${pub.authors || ""} ${pub.venue ? "— " + pub.venue : ""}`.trim(),
+        sourceType: "publication"
+      });
+    }
+  });
+
+
+  (D.socialPosts || []).forEach(post => {
+    if (post && post.social !== false) {
+      feed.push({
+        date: post.date || "",
+        tag: post.tag || "LinkedIn",
+        title: post.title,
+        summary: post.summary || "",
+        url: post.url || "",
+        sourceType: "social"
+      });
+    }
+  });
+
+  // Deduplicate by normalized title
+  const seen = new Set();
+  return feed.filter(item => {
+    const key = (item.title || "").toLowerCase().trim();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 };
