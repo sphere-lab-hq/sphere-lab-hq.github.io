@@ -198,10 +198,10 @@ window.SPHERE_DATA = {
       sponsor: "US Department of Agriculture, Natural Resources Conservation Service (NRCS)",
       shortSponsor: "USDA NRCS",
       logo: "images/logos/usda-nrcs.png",
-      role: "Senior Personnel",
+      role: "Senior Personnel (UC Davis)",
       grantNumber: "NR193A750023C016",
-      period: "2023 – 2027",
-      status: "Active"
+      period: "2023 – 2025",
+      status: "Completed"
     },
     {
       title: "Evaluating the Effects of Conservation Practices on Soil Wettability",
