@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grants | SPHERE Lab — Dr. Felix Ogunmokun</title>
-  <meta name="description" content="Active and completed research grants and fellowships supporting soil physics, hydrology, and environmental research in the SPHERE Lab at Tennessee State University." />
+  <meta name="description" content="Active and completed research grants supporting the SPHERE Lab at Tennessee State University." />
   <link rel="icon" type="image/png" href="images/sphere-logo.png" />
   <style>
     :root {
@@ -13,31 +13,22 @@
       --brand-600: 0 83 155; --brand-700: 0 69 130; --brand-800: 0 56 107;
       --brand-900: 0 45 87; --brand-950: 0 31 63;
     }
-
-    /* 3D Rotating Grant Tiles */
-    .grant-tile {
-      perspective: 1100px;
-      min-height: 290px;
-    }
-    .grant-tile-inner {
+    .grant-card-stage { perspective: 1200px; }
+    .grant-card-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 290px;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .grant-tile:hover .grant-tile-inner,
-    .grant-tile:focus-within .grant-tile-inner,
-    .grant-tile.is-flipped .grant-tile-inner {
+    .grant-card-stage:hover .grant-card-inner,
+    .grant-card-stage:focus-within .grant-card-inner,
+    .grant-card-stage.is-flipped .grant-card-inner {
       transform: rotateY(180deg);
     }
     .grant-face {
-      position: absolute;
-      inset: 0;
-      -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      border-radius: 1rem;
+      -webkit-backface-visibility: hidden;
     }
     .grant-back {
       transform: rotateY(180deg);
@@ -74,29 +65,34 @@
 
     <section class="bg-gradient-to-r from-brand-700 via-brand-600 to-brand-500 text-white py-12 border-b-4 border-amber-400">
       <div class="max-w-6xl mx-auto px-4 space-y-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Sponsored Research &amp; Fellowships</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Sponsored Research &amp; Funding</div>
         <h1 class="text-3xl sm:text-4xl font-extrabold">Grants</h1>
         <p class="text-sm sm:text-base text-brand-100 max-w-2xl">
-          Active and completed research awards supporting soil physics, vadose zone hydrology, and agricultural water sustainability. Hover or tap any tile to view project details.
+          Active and completed external and institutional research awards supporting the SPHERE Lab. Hover or tap any card to flip for full project details.
         </p>
+        <div class="pt-2">
+          <a href="outreach.html" class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 px-4 py-2 rounded-xl transition shadow-sm">
+            Outreach &amp; News →
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="max-w-6xl mx-auto px-4 py-12 space-y-14">
-      <div class="space-y-5">
-        <div class="flex items-center justify-between border-b-2 border-amber-300/80 pb-2">
-          <h2 class="text-2xl font-bold text-slate-900">Active</h2>
-          <span id="activeCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></span>
+    <section class="max-w-6xl mx-auto px-4 py-12 space-y-12">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-300/80 pb-2">
+          <h2 class="text-2xl font-bold text-slate-900">Active Grants</h2>
+          <span id="activeGrantCount" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800"></span>
         </div>
-        <div id="activeGrantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="activeGrantsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
 
-      <div class="space-y-5">
-        <div class="flex items-center justify-between border-b-2 border-amber-300/80 pb-2">
-          <h2 class="text-2xl font-bold text-slate-900">Completed</h2>
-          <span id="completedCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200"></span>
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-300/80 pb-2">
+          <h2 class="text-2xl font-bold text-slate-900">Completed Grants</h2>
+          <span id="completedGrantCount" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-200 text-slate-700"></span>
         </div>
-        <div id="completedGrantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="completedGrantsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
@@ -107,54 +103,71 @@
   <script>
     const D = window.SPHERE_DATA;
 
-    function buildGrantTile(g) {
-      const shortName = g.shortSponsor || g.sponsor;
-      const grantNumHtml = g.grantNumber
-        ? `<div class="pt-1 text-[11px] font-mono text-amber-200">Grant Number: ${g.grantNumber}</div>`
-        : "";
+    function getComputedGrantStatus(g) {
+      if (g.forceStatus) return g.forceStatus;
+      const now = new Date();
+      if (g.endDate) {
+        const end = new Date(g.endDate + "T23:59:59");
+        if (!Number.isNaN(end.getTime())) {
+          return end < now ? "Completed" : "Active";
+        }
+      }
+      const years = String(g.period || "").match(/\b(19|20)\d{2}\b/g);
+      if (years && years.length > 0) {
+        const endYear = Math.max(...years.map(Number));
+        return endYear < now.getFullYear() ? "Completed" : "Active";
+      }
+      return g.status || "Active";
+    }
+
+    function renderGrantTile(g) {
+      const status = getComputedGrantStatus(g);
+      const isActive = status === "Active";
+      const badgeCls = isActive
+        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+        : "bg-slate-100 text-slate-600 border-slate-200";
+      const abbr = (g.shortSponsor || g.sponsor || "GRANT").slice(0, 14);
+      const logoHtml = g.logo
+        ? `<img src="${g.logo}" alt="${g.shortSponsor || g.sponsor}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="max-h-14 max-w-[160px] object-contain" />
+           <div style="display:none" class="px-3 py-2 rounded-xl bg-brand-50 border border-brand-200 text-brand-800 font-extrabold text-xs tracking-wide uppercase items-center justify-center">${abbr}</div>`
+        : `<div class="px-3 py-2 rounded-xl bg-brand-50 border border-brand-200 text-brand-800 font-extrabold text-xs tracking-wide uppercase flex items-center justify-center">${abbr}</div>`;
 
       return `
-        <div class="grant-tile cursor-pointer outline-none" tabindex="0" role="button" aria-label="${g.title.replace(/"/g, '&quot;')} — press or hover for details">
-          <div class="grant-tile-inner">
-            <!-- FRONT FACE: Sponsor Logo + Title -->
-            <div class="grant-face bg-white border border-amber-200/90 ring-1 ring-amber-300/30 shadow-sm p-6 flex flex-col items-center justify-between text-center">
-              <div class="w-full h-28 flex items-center justify-center p-2">
-                ${g.logo ? `
-                  <img src="${g.logo}" alt="${g.sponsor}"
-                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                       class="max-h-24 max-w-[85%] object-contain" />
-                ` : ""}
-                <div style="display:${g.logo ? 'none' : 'flex'}"
-                     class="w-full h-24 rounded-xl bg-brand-50 border border-brand-200/80 flex-col items-center justify-center px-3 text-brand-800">
-                  <span class="font-extrabold text-sm tracking-wide uppercase">${shortName}</span>
-                  ${g.logo ? `<span class="text-[10px] font-mono text-brand-500 mt-1">${g.logo}</span>` : ""}
+        <div tabindex="0" onclick="this.classList.toggle('is-flipped')"
+             class="grant-card-stage h-72 cursor-pointer focus:outline-none">
+          <div class="grant-card-inner">
+            <!-- FRONT -->
+            <div class="grant-face absolute inset-0 bg-white rounded-2xl border border-amber-200/90 ring-1 ring-amber-300/30 p-5 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">${status}</span>
+                <span class="text-xs font-mono font-bold text-amber-600">${g.period || ""}</span>
+              </div>
+
+              <div class="h-16 flex items-center justify-center my-1">
+                ${logoHtml}
+              </div>
+
+              <div class="space-y-1.5">
+                <h3 class="font-bold text-slate-900 text-sm leading-snug line-clamp-3">${g.title}</h3>
+                <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-amber-100">
+                  <span class="font-semibold text-brand-700">Role: ${g.role}</span>
+                  <span class="text-slate-400">Flip ↻</span>
                 </div>
-              </div>
-
-              <div class="space-y-2 flex-1 flex flex-col justify-center">
-                <h3 class="font-bold text-slate-900 text-sm leading-snug line-clamp-4">${g.title}</h3>
-              </div>
-
-              <div class="pt-3 w-full flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-100">
-                <span class="font-mono font-semibold text-brand-700">${g.period}</span>
-                <span>Details ↻</span>
               </div>
             </div>
 
-            <!-- BACK FACE: Full Details (No Amount) -->
-            <div class="grant-face grant-back bg-gradient-to-br from-brand-700 via-brand-800 to-brand-900 text-white border-2 border-amber-400 shadow-lg p-6 flex flex-col justify-between text-left">
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">${g.period}</span>
-                  <span class="text-[11px] font-semibold text-brand-200">${g.role}</span>
-                </div>
-                <h3 class="font-bold text-white text-sm leading-snug">${g.title}</h3>
+            <!-- BACK -->
+            <div class="grant-face grant-back absolute inset-0 bg-gradient-to-br from-brand-800 to-brand-950 text-white rounded-2xl border-2 border-amber-400 p-5 shadow-md flex flex-col justify-between">
+              <div class="space-y-2 overflow-y-auto pr-1">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">${g.sponsor}</div>
+                <h4 class="font-bold text-sm leading-snug text-white">${g.title}</h4>
               </div>
-
-              <div class="space-y-1.5 pt-3 border-t border-white/15 text-xs">
-                <div class="text-brand-200 text-[11px] uppercase tracking-wider font-semibold">Awarded by</div>
-                <div class="font-semibold text-white leading-snug">${g.sponsor}</div>
-                ${grantNumHtml}
+              <div class="space-y-1 text-xs border-t border-brand-700 pt-2.5 text-brand-100">
+                <div><span class="text-amber-300 font-semibold">Role:</span> ${g.role}</div>
+                <div><span class="text-amber-300 font-semibold">Period:</span> ${g.period || "—"}</div>
+                ${g.grantNumber ? `<div><span class="text-amber-300 font-semibold">Award #:</span> <span class="font-mono">${g.grantNumber}</span></div>` : ""}
               </div>
             </div>
           </div>
@@ -162,25 +175,24 @@
       `;
     }
 
-    const activeGrants = D.grants.filter(g => g.status === "Active");
-    const completedGrants = D.grants.filter(g => g.status !== "Active");
+    const enrichedGrants = (D.grants || []).map(g => ({
+      ...g,
+      computedStatus: getComputedGrantStatus(g)
+    }));
 
-    document.getElementById("activeCount").textContent = `${activeGrants.length} Active`;
-    document.getElementById("completedCount").textContent = `${completedGrants.length} Completed`;
+    const activeGrants = enrichedGrants.filter(g => g.computedStatus === "Active");
+    const completedGrants = enrichedGrants.filter(g => g.computedStatus === "Completed");
 
-    document.getElementById("activeGrantsGrid").innerHTML = activeGrants.map(buildGrantTile).join("");
-    document.getElementById("completedGrantsGrid").innerHTML = completedGrants.map(buildGrantTile).join("");
+    document.getElementById("activeGrantCount").textContent = `${activeGrants.length} Active`;
+    document.getElementById("completedGrantCount").textContent = `${completedGrants.length} Completed`;
 
-    // Support tap-to-flip on mobile/touchscreens and Enter/Space on keyboard
-    document.querySelectorAll(".grant-tile").forEach(tile => {
-      tile.addEventListener("click", () => tile.classList.toggle("is-flipped"));
-      tile.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          tile.classList.toggle("is-flipped");
-        }
-      });
-    });
+    document.getElementById("activeGrantsGrid").innerHTML = activeGrants.length
+      ? activeGrants.map(renderGrantTile).join("")
+      : `<p class="text-sm text-slate-500 col-span-full">No active grants listed.</p>`;
+
+    document.getElementById("completedGrantsGrid").innerHTML = completedGrants.length
+      ? completedGrants.map(renderGrantTile).join("")
+      : `<p class="text-sm text-slate-500 col-span-full">No completed grants listed.</p>`;
   </script>
 </body>
 </html>
