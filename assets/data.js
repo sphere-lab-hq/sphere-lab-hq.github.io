@@ -115,6 +115,7 @@ window.SPHERE_DATA = {
       tag: "Soil Physics & Conservation",
       title: "Soil Hydro-Physical Health & Wettability",
       summary: "Evaluating how agricultural conservation practices and land-use management shape soil hydro-physical health. We study how soil structure, organic matter, and surface wettability govern infiltration, water retention, and subsurface flow pathways across managed and natural landscapes.",
+      methods: [],
       image: "images/gallery-3.jpg"
     },
     {
@@ -122,6 +123,7 @@ window.SPHERE_DATA = {
       tag: "Contaminant Hydrology",
       title: "Agricultural & Emerging Contaminants in the Vadose Zone",
       summary: "Investigating the transport, retention, and groundwater-leaching risk of agricultural and emerging contaminants—such as nutrients, salinity, agrochemicals, and trace organic pollutants—moving through the unsaturated zone. Using field lysimetry, sensor networks, and laboratory experiments, we assess how land management can protect soil and water quality.",
+      methods: [],
       image: "images/gallery-5.jpg"
     },
     {
@@ -129,6 +131,7 @@ window.SPHERE_DATA = {
       tag: "Hydrogeophysics",
       title: "Near-Surface Hydrogeophysics",
       summary: "Applying non-invasive geophysical imaging to visualize subsurface moisture dynamics, salinity distribution, and preferential flow pathways across field scales. By integrating geophysical observations with ground-based monitoring, we bridge the gap between point measurements and landscape-scale hydrology.",
+      methods: [],
       image: "images/gallery-2.jpg"
     },
     {
@@ -136,6 +139,7 @@ window.SPHERE_DATA = {
       tag: "Modeling & Data Science",
       title: "Vadose Zone Modeling & Data-Driven Hydrology",
       summary: "Combining first-principles physical modeling with modern data-driven approaches to simulate water flow, solute transport, and soil–climate dynamics across scales. Our work translates complex field and laboratory observations into predictive tools for sustainable land and water management.",
+      methods: [],
       image: "images/gallery-6.jpg"
     }
   ],
