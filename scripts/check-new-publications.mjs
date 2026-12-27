@@ -11,6 +11,7 @@ if (!D.orcid) throw new Error("No orcid value found in assets/data.js");
 const norm = s => (s || "").replace(/<[^>]+>/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const cleanDoi = s => (s || "").toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "");
 const titles = new Set(D.publications.map(p => norm(p.title)));
+const journalTitles = new Set(D.publications.filter(p => p.type === "journal").map(p => norm(p.title)));
 const dois = new Set(D.publications.map(p => cleanDoi(p.doi)).filter(Boolean));
 
 async function getJson(url, options) {
@@ -24,9 +25,13 @@ if (process.env.OPENALEX_API_KEY) params.set("api_key", process.env.OPENALEX_API
 const { results } = await getJson(`https://api.openalex.org/works?${params}`);
 if (!Array.isArray(results)) throw new Error("OpenAlex sent an unexpected reply");
 
+// A published article is compared with journal entries only, so it is still reported when the
+// site lists the same title as a submitted manuscript, preprint, talk or poster.
+const isArticle = w => ["article", "review"].includes(w.type);
+const listed = w => (isArticle(w) ? journalTitles : titles).has(norm(w.title)) || dois.has(cleanDoi(w.doi));
+
 // Conference abstracts are skipped: talks and posters are added by hand
-let found = results.filter(w => w.title && w.type !== "conference-abstract"
-  && !titles.has(norm(w.title)) && !dois.has(cleanDoi(w.doi)));
+let found = results.filter(w => w.title && w.type !== "conference-abstract" && !listed(w));
 
 // Skip anything already reported in an earlier issue, open or closed
 const repo = process.env.GITHUB_REPOSITORY, token = process.env.GITHUB_TOKEN;
@@ -63,11 +68,10 @@ const plain = s => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const q = s => JSON.stringify(plain(s));
 const line = w => `{ type: "journal", year: ${Number(w.publication_year)}, title: ${q(w.title)}, authors: ${q(authorList(w))}, venue: ${q(venue(w))}, doi: ${q(cleanDoi(w.doi))} },`;
 
-const isArticle = w => ["article", "review"].includes(w.type);
 const articles = found.filter(isArticle), others = found.filter(w => !isArticle(w));
 let body = "Found on OpenAlex under your ORCID and not yet on the website. **Nothing has been changed on the site.**\n";
 if (articles.length) {
-  body += "\n## Journal articles\nCheck each entry, especially author initials, volume and pages. To add it, paste the line into `assets/data.js` just below `publications: [`.\n";
+  body += "\n## Journal articles\nCheck each entry, especially author initials, volume and pages. To add it, paste the line into `assets/data.js` just below `publications: [`. If the paper is already there as `type: \"submitted\"`, replace that line instead.\n";
   for (const w of articles) body += `\n${w.doi || ""} (record: ${w.id})\n\n\`\`\`js\n${line(w)}\n\`\`\`\n`;
 }
 if (others.length) {
