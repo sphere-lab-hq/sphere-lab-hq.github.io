@@ -19,6 +19,7 @@ window.SPHERE_DATA = {
   office: "Room 204H, Farrell-Westbrook Agricultural Complex (The Barn)",
   address: "3500 John A Merritt Blvd, Nashville, TN 37209",
   scholarUrl: "https://scholar.google.com/citations?user=_-RU2I8AAAAJ&hl=en",
+  orcid: "0000-0001-5337-7897",
   githubUrl: "https://github.com/sphere-lab-hq",
   coursesUrl: "https://sphere-lab-hq.github.io/courses/",
 
@@ -280,6 +281,7 @@ window.SPHERE_DATA = {
       bio: "Dr. Ogunmokun earned his Ph.D. and M.Sc. from The Hebrew University of Jerusalem and completed postdoctoral research at UC Davis (2022–2025) before joining Tennessee State University in 2025 to lead the SPHERE Lab.",
       links: [
         { label: "Google Scholar", url: "https://scholar.google.com/citations?user=_-RU2I8AAAAJ&hl=en" },
+        { label: "ORCID", url: "https://orcid.org/0000-0001-5337-7897" },
         { label: "GitHub", url: "https://github.com/sphere-lab-hq" }
       ]
     },
@@ -417,15 +419,15 @@ window.SPHERE_DATA = {
 
   publications: [
     // Peer-Reviewed Journal Articles
-    { type: "journal", year: 2026, title: "Pathways to resilient agricultural water management through contrasting governance systems in California and South Korea", authors: "Do, J., Nam, W.-H., Hong, E.-M., Jeon, M.-G., Yoon, D.-H., Ogunmokun, F. A., & Kisekka, I.", venue: "Scientific Reports, 16, 29371" },
-    { type: "journal", year: 2026, title: "Agronomic, Nitrogen Use, and Economic Efficiency of Winter Wheat (Triticum aestivum L.) Under Variable-Rate Versus Uniform Nitrogen Fertilization", authors: "Oppong, J.N., Akumu, C.E., Ogunmokun, F., Anyanwu, S., & Hardy, C.", venue: "Agriculture, 16(3), 295" },
-    { type: "journal", year: 2024, title: "Effect of surfactant surface and interfacial tension reduction on infiltration into hydrophobic porous media", authors: "Ogunmokun, F.A., & Wallach, R.", venue: "Geoderma, 441, 116735" },
-    { type: "journal", year: 2024, title: "Assessing the impact of recycled water reuse on infiltration and soil structure", authors: "Aldughaishi, U., Grattan, S. R., Nicolas, F., Rao Peddinti, S., Bonfil, C., Ogunmokun, F., Abou Najm, M., Nocco, M., & Kisekka, I.", venue: "Geoderma, 452, 117103" },
-    { type: "journal", year: 2024, title: "Evaluating a novel radio frequency-based soil moisture sensor under saline and imperfect installation", authors: "Guerra, A., Nicolas, F., Peddinti, S.R., Ogunmokun, F.A., & Kisekka, I.", venue: "Journal of Natural Resources and Agricultural Ecosystems, 2(3), 119–128" },
-    { type: "journal", year: 2023, title: "Assessing salinity impacts on crop yield and economic returns in the Central Valley", authors: "Nicolas, F., Kamai, T., Ben-Gal, A., Ochoa, J., Daccache, A., Ogunmokun, F.A., & Kisekka, I.", venue: "Agricultural Water Management, 287, 108463" },
-    { type: "journal", year: 2022, title: "Does biochar affect soil wettability and flow pattern?", authors: "Liu, Z., Ogunmokun, F.A., & Wallach, R.", venue: "Geoderma, 417, 115826" },
-    { type: "journal", year: 2021, title: "Remediating the adverse effects of treated wastewater irrigation by repeated on-surface surfactant application", authors: "Ogunmokun, F.A., & Wallach, R.", venue: "Water Resources Research, 57, e2020WR029429" },
-    { type: "journal", year: 2020, title: "The influence of surfactant-application method on the effectiveness of water-repellent soil remediation", authors: "Ogunmokun, F.A., Liu, Z., & Wallach, R.", venue: "Geoderma, 362, 114081" },
+    { type: "journal", year: 2026, title: "Pathways to resilient agricultural water management through contrasting governance systems in California and South Korea", authors: "Do, J., Nam, W.-H., Hong, E.-M., Jeon, M.-G., Yoon, D.-H., Ogunmokun, F. A., & Kisekka, I.", venue: "Scientific Reports, 16, 29371", doi: "10.1038/s41598-026-59609-1" },
+    { type: "journal", year: 2026, title: "Agronomic, Nitrogen Use, and Economic Efficiency of Winter Wheat (Triticum aestivum L.) Under Variable-Rate Versus Uniform Nitrogen Fertilization", authors: "Oppong, J.N., Akumu, C.E., Ogunmokun, F., Anyanwu, S., & Hardy, C.", venue: "Agriculture, 16(3), 295", doi: "10.3390/agriculture16030295" },
+    { type: "journal", year: 2024, title: "Effect of surfactant surface and interfacial tension reduction on infiltration into hydrophobic porous media", authors: "Ogunmokun, F.A., & Wallach, R.", venue: "Geoderma, 441, 116735", doi: "10.1016/j.geoderma.2023.116735" },
+    { type: "journal", year: 2024, title: "Assessing the impact of recycled water reuse on infiltration and soil structure", authors: "Aldughaishi, U., Grattan, S. R., Nicolas, F., Rao Peddinti, S., Bonfil, C., Ogunmokun, F., Abou Najm, M., Nocco, M., & Kisekka, I.", venue: "Geoderma, 452, 117103", doi: "10.1016/j.geoderma.2024.117103" },
+    { type: "journal", year: 2024, title: "Evaluating a novel radio frequency-based soil moisture sensor under saline and imperfect installation", authors: "Guerra, A., Nicolas, F., Peddinti, S.R., Ogunmokun, F.A., & Kisekka, I.", venue: "Journal of Natural Resources and Agricultural Ecosystems, 2(3), 119–128", doi: "10.13031/jnrae.15805" },
+    { type: "journal", year: 2023, title: "Assessing salinity impacts on crop yield and economic returns in the Central Valley", authors: "Nicolas, F., Kamai, T., Ben-Gal, A., Ochoa, J., Daccache, A., Ogunmokun, F.A., & Kisekka, I.", venue: "Agricultural Water Management, 287, 108463", doi: "10.1016/j.agwat.2023.108463" },
+    { type: "journal", year: 2022, title: "Does biochar affect soil wettability and flow pattern?", authors: "Liu, Z., Ogunmokun, F.A., & Wallach, R.", venue: "Geoderma, 417, 115826", doi: "10.1016/j.geoderma.2022.115826" },
+    { type: "journal", year: 2021, title: "Remediating the adverse effects of treated wastewater irrigation by repeated on-surface surfactant application", authors: "Ogunmokun, F.A., & Wallach, R.", venue: "Water Resources Research, 57, e2020WR029429", doi: "10.1029/2020wr029429" },
+    { type: "journal", year: 2020, title: "The influence of surfactant-application method on the effectiveness of water-repellent soil remediation", authors: "Ogunmokun, F.A., Liu, Z., & Wallach, R.", venue: "Geoderma, 362, 114081", doi: "10.1016/j.geoderma.2019.114081" },
 
     // Submitted / Under Review
     { type: "submitted", year: 2026, title: "Use of Nonionic Surfactants to Mitigate Salinity and Improve Water and Nutrient Distribution in Water-Repellent Arid Soils", authors: "Ogunmokun, F.A., & Wallach, R.", venue: "Under Review" },
