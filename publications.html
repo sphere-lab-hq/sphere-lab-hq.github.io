@@ -128,9 +128,10 @@
       f.push(["howpublished", `${p.type === "poster" ? "Poster" : "Oral"} presentation, ${esc(p.venue)}`]);
     }
     f.push(["year", p.year]);
+    if (p.doi) f.push(["doi", p.doi]);
     return `@${kind}{${key},\n${f.map(([k, v]) => `  ${k} = {${v}}`).join(",\n")}\n}`;
   }
-  function makeApa(p) { return `${p.authors} (${p.year}). ${p.title}. ${p.venue}.`; }
+  function makeApa(p) { return `${p.authors} (${p.year}). ${p.title}. ${p.venue}.${p.doi ? ` https://doi.org/${p.doi}` : ""}`; }
 
   function render() {
     const q = (document.getElementById("pubSearch").value || "").toLowerCase().trim();
@@ -165,6 +166,7 @@
           <h3 class="font-bold text-slate-900 text-base leading-snug">${p.title}</h3>
           <p class="text-xs text-slate-600">${p.authors}</p>
           <p class="text-xs font-semibold text-brand-700 italic">${p.venue}</p>
+          ${p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener" class="inline-block text-xs text-brand-700 hover:text-brand-900 underline break-all">https://doi.org/${p.doi}</a>` : ""}
         </article>
       `;
     }).join("");
