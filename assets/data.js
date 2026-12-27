@@ -24,9 +24,9 @@ window.SPHERE_DATA = {
 
   heroSlides: [
     {
-      src: "images/gallery-1.jpg",
-      title: "SPHERE Lab Field Campaign",
-      caption: "Field soil sampling and hydrological characterization across Tennessee managed and forest landscapes."
+      src: "images/gallery-32.jpg",
+      title: "SPHERE Lab Forest & Field Campaign",
+      caption: "Field soil sampling and water-repellency characterization across Tennessee pine forest and managed landscapes."
     },
     {
       src: "images/gallery-5.jpg",
@@ -36,12 +36,17 @@ window.SPHERE_DATA = {
     {
       src: "images/gallery-6.jpg",
       title: "Soil Physics Laboratory",
-      caption: "Controlled soil column experiments evaluating solute transport, surfactant remediation, and wettability."
+      caption: "Controlled multi-column soil experiments evaluating solute transport, surfactant remediation, and wettability."
+    },
+    {
+      src: "images/gallery-17.jpg",
+      title: "Micrometeorology & Field Hydrology",
+      caption: "Eddy covariance flux towers, subsurface telemetry networks, and Ag-MAR field trials across agricultural landscapes."
     },
     {
       src: "images/gallery-2.jpg",
       title: "Training the Next Generation",
-      caption: "Hands-on soil profile coring, geophysical sensing, and field hydrology training for TSU students."
+      caption: "Hands-on soil profile description, coring, and field hydrology training for Tennessee State University students."
     }
   ],
 
@@ -326,7 +331,7 @@ window.SPHERE_DATA = {
       description: "Introduces students to soils as natural systems that support plant growth, water movement, nutrient cycling, and environmental quality. Through lectures, laboratory exercises, and field experiences, students gain hands-on experience observing, describing, and evaluating soils in agricultural and environmental settings.",
       topics: ["Soil Formation & Classification", "Soil Texture & Structure", "Soil Water & Aeration", "Nutrient Cycling & Soil Health", "Field Soil Profile Description"],
       appUrl: "https://sphere-lab-hq.github.io/courses/?course=agsc2200-sp27",
-      image: "images/teaching-2200.jpg"
+      image: "images/gallery-2.jpg"
     },
     {
       code: "AGSC 4230",
@@ -337,7 +342,7 @@ window.SPHERE_DATA = {
       description: "Explores how soils, water, and land management interact in landscapes. Students learn how conservation practices influence runoff, erosion, infiltration, water quality, and soil health in agricultural and urban settings, with attention to Tennessee conditions such as heavy rainfall, slope-driven erosion, managed cropland, and pasture systems.",
       topics: ["Rainfall-Runoff & Erosion Mechanics", "Conservation Tillage & Cover Crops", "Watershed & Pasture Management", "Urban & Agricultural Stormwater", "Conservation Planning"],
       appUrl: "",
-      image: "images/teaching-4230.jpg"
+      image: "images/gallery-1.jpg"
     },
     {
       code: "AGSC 5700",
@@ -518,12 +523,44 @@ window.SPHERE_DATA = {
   ],
 
   gallery: [
-    { src: "images/gallery-1.jpg", category: "Team", year: "2026", caption: "SPHERE Lab team during the 2026 forest soils field campaign" },
-    { src: "images/gallery-2.jpg", category: "Fieldwork", year: "2026", caption: "Deep soil coring and profile sampling in the field" },
-    { src: "images/gallery-3.jpg", category: "Fieldwork", year: "2026", caption: "Collecting undisturbed surface soil cores from agricultural plots" },
-    { src: "images/gallery-4.jpg", category: "Fieldwork", year: "2026", caption: "Sample processing and cold storage during field campaigns" },
-    { src: "images/gallery-5.jpg", category: "Equipment", year: "2026", caption: "Suction lysimeters installed in corn experimental plots" },
-    { src: "images/gallery-6.jpg", category: "Lab", year: "2026", caption: "Repacked soil columns for laboratory solute transport experiments" }
+    // TSU SPHERE Lab — Forest Campaign, Field Plots & Laboratory (2026)
+    { src: "images/gallery-32.jpg", category: "Team", year: "2026", caption: "SPHERE Lab team during the 2026 pine forest soils field campaign" },
+    { src: "images/gallery-33.jpg", category: "Fieldwork", year: "2026", caption: "Extracting and bagging soil auger cores along the pine stand margin" },
+    { src: "images/gallery-34.jpg", category: "Fieldwork", year: "2026", caption: "Field soil sampling across the grassland comparison plot" },
+    { src: "images/gallery-35.jpg", category: "Team", year: "2026", caption: "SPHERE Lab researchers at the Tennessee forest soils campaign site" },
+    { src: "images/gallery-1.jpg", category: "Fieldwork", year: "2026", caption: "Instrumented corn research plots with center telemetry line and water supply tank" },
+    { src: "images/gallery-4.jpg", category: "Fieldwork", year: "2026", caption: "Monitoring soil moisture telemetry stations between corn experimental rows" },
+    { src: "images/gallery-5.jpg", category: "Equipment", year: "2026", caption: "Installed PVC suction lysimeters and sensor cables in corn experimental plots" },
+    { src: "images/gallery-3.jpg", category: "Lab", year: "2026", caption: "Optical contact angle goniometer measurements for soil wettability characterization" },
+    { src: "images/gallery-6.jpg", category: "Lab", year: "2026", caption: "Four-column laboratory solute transport system with peristaltic pump and fraction collector" },
+    { src: "images/gallery-2.jpg", category: "Fieldwork", year: "2026", caption: "Soil profile pit inspection and horizon description during field training" },
+
+    // Micrometeorology, Subsurface Sensor Networks & Field Hydrology Campaigns
+    { src: "images/gallery-26.jpg", category: "Fieldwork", year: "2024", caption: "Sunset installation of an eddy covariance flux tower in newly planted crop rows" },
+    { src: "images/gallery-17.jpg", category: "Equipment", year: "2024", caption: "Eddy covariance flux tower monitoring evapotranspiration over irrigated tomato canopy" },
+    { src: "images/gallery-20.jpg", category: "Team", year: "2024", caption: "Research team beside a tall orchard micrometeorological flux tower" },
+    { src: "images/gallery-23.jpg", category: "Equipment", year: "2024", caption: "Solar-powered eddy covariance flux tower deployed in early-season experimental plots" },
+    { src: "images/gallery-18.jpg", category: "Fieldwork", year: "2024", caption: "Downloading continuous soil moisture telemetry data at a field logger station" },
+    { src: "images/gallery-8.jpg", category: "Fieldwork", year: "2024", caption: "Deploying solar soil moisture telemetry stations along drip-irrigated crop rows" },
+    { src: "images/gallery-9.jpg", category: "Equipment", year: "2024", caption: "Close-up of subsurface soil moisture and water potential sensor installation" },
+    { src: "images/gallery-21.jpg", category: "Fieldwork", year: "2024", caption: "Multi-depth root-zone soil sensor installation along a drip-irrigated bed" },
+    { src: "images/gallery-28.jpg", category: "Equipment", year: "2024", caption: "Installing a multi-depth soil moisture profile probe and ZL6 logger in a dormant orchard" },
+    { src: "images/gallery-27.jpg", category: "Equipment", year: "2024", caption: "Installing a PVC irrigation flowmeter and valve manifold in a field trench" },
+    { src: "images/gallery-19.jpg", category: "Equipment", year: "2024", caption: "Precision overhead drop-nozzle irrigation boom operating over field plots" },
+    { src: "images/gallery-29.jpg", category: "Fieldwork", year: "2023", caption: "Winter orchard flooding for Agricultural Managed Aquifer Recharge (Ag-MAR) and salt leaching" },
+    { src: "images/gallery-7.jpg", category: "Fieldwork", year: "2022", caption: "Field infiltration column measurement in irrigated romaine lettuce beds" },
+    { src: "images/gallery-30.jpg", category: "Equipment", year: "2022", caption: "Close-up of a field infiltration column operating in irrigated lettuce soil" },
+    { src: "images/gallery-31.jpg", category: "Fieldwork", year: "2022", caption: "Irrigated romaine lettuce experimental rows in fine-textured agricultural soil" },
+    { src: "images/gallery-10.jpg", category: "Fieldwork", year: "2024", caption: "Deep soil profile augering across flagged agricultural research plots" },
+    { src: "images/gallery-11.jpg", category: "Team", year: "2024", caption: "Field team conducting soil augering and coring-tube installation" },
+    { src: "images/gallery-12.jpg", category: "Equipment", year: "2024", caption: "Inspecting field sensor enclosure and cable connections in young tomato rows" },
+    { src: "images/gallery-13.jpg", category: "Fieldwork", year: "2024", caption: "Root-zone soil augering and sample bagging along irrigated crop rows" },
+    { src: "images/gallery-14.jpg", category: "Fieldwork", year: "2024", caption: "Field soil coring inside full-canopy irrigated crop plots" },
+    { src: "images/gallery-15.jpg", category: "Fieldwork", year: "2024", caption: "Pre-planting bare-soil profile augering across experimental plots" },
+    { src: "images/gallery-16.jpg", category: "Fieldwork", year: "2024", caption: "Late-season sensor maintenance inside a mature tomato canopy" },
+    { src: "images/gallery-22.jpg", category: "Fieldwork", year: "2024", caption: "Plot-level crop harvest and yield weighing in experimental tomato trials" },
+    { src: "images/gallery-24.jpg", category: "Fieldwork", year: "2024", caption: "Tractor-mounted seedling transplanter establishing experimental field rows" },
+    { src: "images/gallery-25.jpg", category: "Fieldwork", year: "2024", caption: "Drip-tape irrigation layout across freshly prepared experimental beds" }
   ]
 };
 
