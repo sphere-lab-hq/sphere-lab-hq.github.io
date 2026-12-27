@@ -48,7 +48,7 @@
         <div class="text-xs font-bold uppercase tracking-wider text-amber-400">In the Field &amp; Lab</div>
         <h1 class="text-3xl sm:text-4xl font-extrabold">Photo Gallery</h1>
         <p class="text-sm sm:text-base text-brand-200 max-w-2xl">
-          Snapshots from SPHERE Lab fieldwork, instrumentation installations, and soil physics laboratory experiments.
+          SPHERE Lab fieldwork and laboratory experiments at Tennessee State University, followed by Dr. Ogunmokun's earlier field research at UC Davis.
         </p>
       </div>
     </section>
@@ -61,7 +61,7 @@
         <button data-gf="Equipment" class="gf-btn px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-brand-50">Equipment</button>
         <button data-gf="Team" class="gf-btn px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-brand-50">Team</button>
       </div>
-      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="galleryGrid" class="space-y-12"></div>
     </section>
 
     <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4">
@@ -85,10 +85,12 @@
   function renderGal() {
     const items = window.SPHERE_DATA.gallery.filter(g => activeCat === "All" || g.category === activeCat);
     const grid = document.getElementById("galleryGrid");
-    grid.innerHTML = items.map((photo, idx) => `
+    const card = (photo) => {
+      const idx = items.indexOf(photo);
+      return `
       <figure class="bg-white rounded-2xl border border-amber-200/90 ring-1 ring-amber-300/30 overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer group" data-gidx="${idx}">
         <div class="aspect-[4/3] bg-brand-50 overflow-hidden flex items-center justify-center">
-          <img src="${photo.src}" alt="${photo.caption}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <img loading="lazy" src="${photo.src}" alt="${photo.caption}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
           <div style="display:none" class="w-full h-full flex-col items-center justify-center text-brand-700 p-4 text-center">
             <span class="text-3xl">📷</span>
             <span class="text-xs font-mono mt-1">Upload ${photo.src}</span>
@@ -97,17 +99,31 @@
         <figcaption class="p-4 space-y-1">
           <div class="flex items-center justify-between text-[11px]">
             <span class="font-bold text-amber-600">${photo.category}</span>
-            <span class="text-slate-400 font-mono">${photo.year}</span>
+            <span class="text-slate-500 font-mono">${photo.source ? photo.source + " • " : ""}${photo.year}</span>
           </div>
           <div class="text-xs text-slate-700 font-medium">${photo.caption}</div>
         </figcaption>
       </figure>
+    `;
+    };
+    const sections = [
+      { title: "SPHERE Lab at Tennessee State University", note: "", list: items.filter(p => !p.source) },
+      { title: "Earlier Field Research at UC Davis (2022–2024)", note: "Photos from Dr. Ogunmokun's postdoctoral research at the University of California, Davis, before the SPHERE Lab was established.", list: items.filter(p => p.source === "UC Davis") }
+    ];
+    grid.innerHTML = sections.filter(x => x.list.length).map(x => `
+      <section class="space-y-5">
+        <div class="border-b-2 border-amber-300/80 pb-2">
+          <h2 class="text-2xl font-bold text-slate-900">${x.title}</h2>
+          ${x.note ? `<p class="text-sm text-slate-600 mt-1">${x.note}</p>` : ""}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${x.list.map(card).join("")}</div>
+      </section>
     `).join("");
 
     grid.querySelectorAll("[data-gidx]").forEach(card => {
       card.onclick = () => {
         const p = items[Number(card.dataset.gidx)];
-        mImg.src = p.src; mImg.alt = p.caption; mCap.textContent = p.caption;
+        mImg.src = p.src; mImg.alt = p.caption; mCap.textContent = p.source ? `${p.caption} (${p.source}, ${p.year})` : p.caption;
         modal.classList.remove("hidden");
       };
     });

@@ -130,7 +130,7 @@
       const logoHtml = g.logo
         ? `<img src="${g.logo}" alt="${g.shortSponsor || g.sponsor}"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                class="max-h-14 max-w-[160px] object-contain" />
+                class="max-h-24 max-w-[230px] object-contain" />
            <div style="display:none" class="px-3 py-2 rounded-xl bg-brand-50 border border-brand-200 text-brand-800 font-extrabold text-xs tracking-wide uppercase items-center justify-center">${abbr}</div>`
         : `<div class="px-3 py-2 rounded-xl bg-brand-50 border border-brand-200 text-brand-800 font-extrabold text-xs tracking-wide uppercase flex items-center justify-center">${abbr}</div>`;
 
@@ -145,7 +145,7 @@
                 <span class="text-xs font-mono font-bold text-amber-600">${g.period || ""}</span>
               </div>
 
-              <div class="h-16 flex items-center justify-center my-1">
+              <div class="h-28 flex items-center justify-center my-1">
                 ${logoHtml}
               </div>
 
