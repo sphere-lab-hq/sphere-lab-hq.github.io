@@ -120,8 +120,9 @@ window.SPHERE_DATA = {
       tag: "Soil Physics & Conservation",
       title: "Soil Hydro-Physical Health & Wettability",
       summary: "Evaluating how agricultural conservation practices and land-use management shape soil hydro-physical health. We study how soil structure, organic matter, and surface wettability govern infiltration, water retention, and subsurface flow pathways across managed and natural landscapes.",
-      methods: ["Goniometers (Surface Contact Angle)", "Water Drop Penetration Time (WDPT)", "Laboratory Soil Columns"],
-      image: "images/gallery-3.jpg"
+      methods: ["Contact Angle Goniometer (DataPhysics OCA 11)", "Water Drop Penetration Time (WDPT)", "Laboratory Soil Columns"],
+      image: "images/gallery-3.jpg",
+      imagePosition: "50% 30%"
     },
     {
       id: "contaminants",
@@ -137,7 +138,8 @@ window.SPHERE_DATA = {
       title: "Near-Surface Hydrogeophysics",
       summary: "Applying non-invasive geophysical imaging to visualize subsurface moisture dynamics, salinity distribution, and preferential flow pathways across field scales. By integrating geophysical observations with ground-based monitoring, we bridge the gap between point measurements and landscape-scale hydrology.",
       methods: ["Electrical Resistivity Tomography (ERT)", "Electromagnetic Induction (EMI / EM-38)"],
-      image: "images/research-hydrogeophysics.jpeg"
+      image: "images/research-hydrogeophysics.jpeg",
+      imageFit: "contain"
     },
     {
       id: "modeling",
