@@ -1,0 +1,26 @@
+name: Check for new publications
+
+# Runs on the 3rd of each month, or any time from the Actions tab ("Run workflow").
+# Opens a GitHub issue listing new papers. It never edits the website.
+on:
+  schedule:
+    - cron: "17 14 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-new-publications.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: add a repository secret with this name if OpenAlex asks for a key
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
