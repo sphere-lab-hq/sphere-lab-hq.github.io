@@ -40,13 +40,13 @@ window.SPHERE_DATA = {
     },
     {
       src: "images/gallery-17.jpg",
-      title: "Micrometeorology & Field Hydrology",
-      caption: "Eddy covariance flux towers, subsurface telemetry networks, and Ag-MAR field trials across agricultural landscapes."
+      title: "Earlier Field Research at UC Davis",
+      caption: "Eddy covariance flux tower over irrigated tomato, from Dr. Ogunmokun's postdoctoral research at UC Davis (2024)."
     },
     {
-      src: "images/gallery-2.jpg",
-      title: "Training the Next Generation",
-      caption: "Hands-on soil profile description, coring, and field hydrology training for Tennessee State University students."
+      src: "images/gallery-34.jpg",
+      title: "Field Soil Sampling",
+      caption: "SPHERE Lab researchers sampling soil across a grassland comparison plot in Tennessee."
     }
   ],
 
@@ -63,7 +63,7 @@ window.SPHERE_DATA = {
   ],
 
   awards: [
-    { year: "2026", title: "AGU Faculty Travel Grant", news: true, summary: "Selected for the 2026 AGU Faculty Travel Grant and presented a poster on vegetation-driven soil water repellency and preferential flow in forest soils (Kayode, Akuley-Amenyenu, & Ogunmokun) at AGU26 in San Francisco." },
+    { year: "2026", title: "AGU Faculty Travel Grant", news: false, summary: "Selected for the 2026 AGU Faculty Travel Grant and presented a poster on vegetation-driven soil water repellency and preferential flow in forest soils (Kayode, Akuley-Amenyenu, & Ogunmokun) at AGU26 in San Francisco." },
     { year: "2024 – 2025", title: "Emerging Leader, Soil and Water Conservation Society (SWCS)" },
     { year: "2024", title: "UC Davis Postdoctoral Travel Award" },
     { year: "2022", title: "Hebrew University of Jerusalem Travel Award" },
@@ -77,13 +77,13 @@ window.SPHERE_DATA = {
       {
         title: "Chair, Unsaturated Zone Technical Committee — American Geophysical Union (AGU)",
         period: "Jan. 2027 – Dec. 2028 (2-year term)",
-        news: true,
+        news: false,
         summary: "Two-year term beginning January 2027 leading the AGU Unsaturated Zone Technical Committee."
       },
       {
         title: "Associate Editor, Soil Science Society of America Journal (SSSAJ)",
         period: "Jan. 1, 2027 – Dec. 31, 2029",
-        news: true,
+        news: false,
         summary: "Three-year editorial board appointment beginning January 1, 2027 for the Soil Science Society of America Journal."
       }
     ],
@@ -120,7 +120,7 @@ window.SPHERE_DATA = {
       tag: "Soil Physics & Conservation",
       title: "Soil Hydro-Physical Health & Wettability",
       summary: "Evaluating how agricultural conservation practices and land-use management shape soil hydro-physical health. We study how soil structure, organic matter, and surface wettability govern infiltration, water retention, and subsurface flow pathways across managed and natural landscapes.",
-      methods: [],
+      methods: ["Goniometers (Surface Contact Angle)", "Water Drop Penetration Time (WDPT)", "Laboratory Soil Columns"],
       image: "images/gallery-3.jpg"
     },
     {
@@ -128,7 +128,7 @@ window.SPHERE_DATA = {
       tag: "Contaminant Hydrology",
       title: "Agricultural & Emerging Contaminants in the Vadose Zone",
       summary: "Investigating the transport, retention, and groundwater-leaching risk of agricultural and emerging contaminants—such as nutrients, salinity, agrochemicals, and trace organic pollutants—moving through the unsaturated zone. Using field lysimetry, sensor networks, and laboratory experiments, we assess how land management can protect soil and water quality.",
-      methods: [],
+      methods: ["Suction Lysimeters", "Laboratory Soil Columns"],
       image: "images/gallery-5.jpg"
     },
     {
@@ -136,7 +136,7 @@ window.SPHERE_DATA = {
       tag: "Hydrogeophysics",
       title: "Near-Surface Hydrogeophysics",
       summary: "Applying non-invasive geophysical imaging to visualize subsurface moisture dynamics, salinity distribution, and preferential flow pathways across field scales. By integrating geophysical observations with ground-based monitoring, we bridge the gap between point measurements and landscape-scale hydrology.",
-      methods: [],
+      methods: ["Electrical Resistivity Tomography (ERT)", "Electromagnetic Induction (EMI / EM-38)"],
       image: "images/research-hydrogeophysics.jpeg"
     },
     {
@@ -144,7 +144,7 @@ window.SPHERE_DATA = {
       tag: "Modeling & Data Science",
       title: "Vadose Zone Modeling & Data-Driven Hydrology",
       summary: "Combining first-principles physical modeling with modern data-driven approaches to simulate water flow, solute transport, and soil–climate dynamics across scales. Our work translates complex field and laboratory observations into predictive tools for sustainable land and water management.",
-      methods: [],
+      methods: ["HYDRUS", "APEX", "SWAT+", "MATLAB"],
       image: "images/gallery-6.jpg"
     }
   ],
@@ -154,7 +154,6 @@ window.SPHERE_DATA = {
     instrumentation: [
       "Electrical Resistivity Tomography (ERT)",
       "Electromagnetic Induction (EMI / EM-38)",
-      "Vadose Zone Monitoring Systems (VMS)",
       "Goniometers (Surface Contact Angle)",
       "Eddy Covariance Flux Towers",
       "Neutron Probe & RF Soil Moisture Sensors",
@@ -276,7 +275,7 @@ window.SPHERE_DATA = {
       email: "fogunmok@tnstate.edu",
       photo: "images/felix-ogunmokun.jpg",
       initials: "FO",
-      bio: "Dr. Ogunmokun earned his Ph.D. (2022) and M.Sc. (2017) from The Hebrew University of Jerusalem and completed postdoctoral research at UC Davis (2022–2025) before joining Tennessee State University in 2025 to lead the SPHERE Lab.",
+      bio: "Dr. Ogunmokun earned his Ph.D. and M.Sc. from The Hebrew University of Jerusalem and completed postdoctoral research at UC Davis (2022–2025) before joining Tennessee State University in 2025 to lead the SPHERE Lab.",
       links: [
         { label: "Google Scholar", url: "https://scholar.google.com/citations?user=_-RU2I8AAAAJ&hl=en" },
         { label: "GitHub", url: "https://github.com/sphere-lab-hq" }
@@ -535,32 +534,32 @@ window.SPHERE_DATA = {
     { src: "images/gallery-6.jpg", category: "Lab", year: "2026", caption: "Four-column laboratory solute transport system with peristaltic pump and fraction collector" },
     { src: "images/gallery-2.jpg", category: "Fieldwork", year: "2026", caption: "Soil profile pit inspection and horizon description during field training" },
 
-    // Micrometeorology, Subsurface Sensor Networks & Field Hydrology Campaigns
-    { src: "images/gallery-26.jpg", category: "Fieldwork", year: "2024", caption: "Sunset installation of an eddy covariance flux tower in newly planted crop rows" },
-    { src: "images/gallery-17.jpg", category: "Equipment", year: "2024", caption: "Eddy covariance flux tower monitoring evapotranspiration over irrigated tomato canopy" },
-    { src: "images/gallery-20.jpg", category: "Team", year: "2024", caption: "Research team beside a tall orchard micrometeorological flux tower" },
-    { src: "images/gallery-23.jpg", category: "Equipment", year: "2024", caption: "Solar-powered eddy covariance flux tower deployed in early-season experimental plots" },
-    { src: "images/gallery-18.jpg", category: "Fieldwork", year: "2024", caption: "Downloading continuous soil moisture telemetry data at a field logger station" },
-    { src: "images/gallery-8.jpg", category: "Fieldwork", year: "2024", caption: "Deploying solar soil moisture telemetry stations along drip-irrigated crop rows" },
-    { src: "images/gallery-9.jpg", category: "Equipment", year: "2024", caption: "Close-up of subsurface soil moisture and water potential sensor installation" },
-    { src: "images/gallery-21.jpg", category: "Fieldwork", year: "2024", caption: "Multi-depth root-zone soil sensor installation along a drip-irrigated bed" },
-    { src: "images/gallery-28.jpg", category: "Equipment", year: "2024", caption: "Installing a multi-depth soil moisture profile probe and ZL6 logger in a dormant orchard" },
-    { src: "images/gallery-27.jpg", category: "Equipment", year: "2024", caption: "Installing a PVC irrigation flowmeter and valve manifold in a field trench" },
-    { src: "images/gallery-19.jpg", category: "Equipment", year: "2024", caption: "Precision overhead drop-nozzle irrigation boom operating over field plots" },
-    { src: "images/gallery-29.jpg", category: "Fieldwork", year: "2023", caption: "Winter orchard flooding for Agricultural Managed Aquifer Recharge (Ag-MAR) and salt leaching" },
-    { src: "images/gallery-7.jpg", category: "Fieldwork", year: "2022", caption: "Field infiltration column measurement in irrigated romaine lettuce beds" },
-    { src: "images/gallery-30.jpg", category: "Equipment", year: "2022", caption: "Close-up of a field infiltration column operating in irrigated lettuce soil" },
-    { src: "images/gallery-31.jpg", category: "Fieldwork", year: "2022", caption: "Irrigated romaine lettuce experimental rows in fine-textured agricultural soil" },
-    { src: "images/gallery-10.jpg", category: "Fieldwork", year: "2024", caption: "Deep soil profile augering across flagged agricultural research plots" },
-    { src: "images/gallery-11.jpg", category: "Team", year: "2024", caption: "Field team conducting soil augering and coring-tube installation" },
-    { src: "images/gallery-12.jpg", category: "Equipment", year: "2024", caption: "Inspecting field sensor enclosure and cable connections in young tomato rows" },
-    { src: "images/gallery-13.jpg", category: "Fieldwork", year: "2024", caption: "Root-zone soil augering and sample bagging along irrigated crop rows" },
-    { src: "images/gallery-14.jpg", category: "Fieldwork", year: "2024", caption: "Field soil coring inside full-canopy irrigated crop plots" },
-    { src: "images/gallery-15.jpg", category: "Fieldwork", year: "2024", caption: "Pre-planting bare-soil profile augering across experimental plots" },
-    { src: "images/gallery-16.jpg", category: "Fieldwork", year: "2024", caption: "Late-season sensor maintenance inside a mature tomato canopy" },
-    { src: "images/gallery-22.jpg", category: "Fieldwork", year: "2024", caption: "Plot-level crop harvest and yield weighing in experimental tomato trials" },
-    { src: "images/gallery-24.jpg", category: "Fieldwork", year: "2024", caption: "Tractor-mounted seedling transplanter establishing experimental field rows" },
-    { src: "images/gallery-25.jpg", category: "Fieldwork", year: "2024", caption: "Drip-tape irrigation layout across freshly prepared experimental beds" }
+    // Earlier field research at UC Davis (2022-2024): entries with source: "UC Davis" appear in their own gallery section
+    { src: "images/gallery-26.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Sunset installation of an eddy covariance flux tower in newly planted crop rows" },
+    { src: "images/gallery-17.jpg", category: "Equipment", year: "2024", source: "UC Davis", caption: "Eddy covariance flux tower monitoring evapotranspiration over irrigated tomato canopy" },
+    { src: "images/gallery-20.jpg", category: "Team", year: "2024", source: "UC Davis", caption: "Research team beside a tall orchard micrometeorological flux tower" },
+    { src: "images/gallery-23.jpg", category: "Equipment", year: "2024", source: "UC Davis", caption: "Solar-powered eddy covariance flux tower deployed in early-season experimental plots" },
+    { src: "images/gallery-18.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Downloading continuous soil moisture telemetry data at a field logger station" },
+    { src: "images/gallery-8.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Deploying solar soil moisture telemetry stations along drip-irrigated crop rows" },
+    { src: "images/gallery-9.jpg", category: "Equipment", year: "2024", source: "UC Davis", caption: "Close-up of subsurface soil moisture and water potential sensor installation" },
+    { src: "images/gallery-21.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Multi-depth root-zone soil sensor installation along a drip-irrigated bed" },
+    { src: "images/gallery-28.jpg", category: "Equipment", year: "2024", source: "UC Davis", caption: "Installing a multi-depth soil moisture profile probe and ZL6 logger in a dormant orchard" },
+    { src: "images/gallery-27.jpg", category: "Equipment", year: "2024", source: "UC Davis", caption: "Installing a PVC irrigation flowmeter and valve manifold in a field trench" },
+    { src: "images/gallery-19.jpg", category: "Equipment", year: "2024", source: "UC Davis", caption: "Precision overhead drop-nozzle irrigation boom operating over field plots" },
+    { src: "images/gallery-29.jpg", category: "Fieldwork", year: "2023", source: "UC Davis", caption: "Winter flooding of an almond orchard to leach boron from the root zone" },
+    { src: "images/gallery-7.jpg", category: "Fieldwork", year: "2022", source: "UC Davis", caption: "Field infiltration column measurement in irrigated romaine lettuce beds" },
+    { src: "images/gallery-30.jpg", category: "Equipment", year: "2022", source: "UC Davis", caption: "Close-up of a field infiltration column operating in irrigated lettuce soil" },
+    { src: "images/gallery-31.jpg", category: "Fieldwork", year: "2022", source: "UC Davis", caption: "Irrigated romaine lettuce experimental rows in fine-textured agricultural soil" },
+    { src: "images/gallery-10.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Deep soil profile augering across flagged agricultural research plots" },
+    { src: "images/gallery-11.jpg", category: "Team", year: "2024", source: "UC Davis", caption: "Field team conducting soil augering and coring-tube installation" },
+    { src: "images/gallery-12.jpg", category: "Equipment", year: "2024", source: "UC Davis", caption: "Inspecting field sensor enclosure and cable connections in young tomato rows" },
+    { src: "images/gallery-13.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Root-zone soil augering and sample bagging along irrigated crop rows" },
+    { src: "images/gallery-14.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Field soil coring inside full-canopy irrigated crop plots" },
+    { src: "images/gallery-15.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Pre-planting bare-soil profile augering across experimental plots" },
+    { src: "images/gallery-16.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Late-season sensor maintenance inside a mature tomato canopy" },
+    { src: "images/gallery-22.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Plot-level crop harvest and yield weighing in experimental tomato trials" },
+    { src: "images/gallery-24.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Tractor-mounted seedling transplanter establishing experimental field rows" },
+    { src: "images/gallery-25.jpg", category: "Fieldwork", year: "2024", source: "UC Davis", caption: "Drip-tape irrigation layout across freshly prepared experimental beds" }
   ]
 };
 
