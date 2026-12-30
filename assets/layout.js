@@ -54,7 +54,6 @@
           </div>
           <div class="flex items-center gap-4">
             <a href="${D.scholarUrl}" target="_blank" rel="noopener" class="hover:text-white transition">Google Scholar ↗</a>
-            <a href="${D.coursesUrl}" target="_blank" rel="noopener" class="text-amber-300 hover:text-amber-200 font-bold transition">Courses Hub ↗</a>
           </div>
         </div>
       </div>
@@ -93,9 +92,6 @@
                       <div class="text-[11px] text-slate-500">${c.title}</div>
                     </a>
                   `).join("")}
-                  <a href="${D.coursesUrl}" target="_blank" rel="noopener" class="block px-4 py-2.5 bg-brand-50 text-xs font-bold text-brand-700 hover:bg-brand-100 border-t border-amber-100">
-                    Open Interactive Courses Hub ↗
-                  </a>
                 </div>
               </div>
             </div>
@@ -127,7 +123,6 @@
           <a href="outreach.html" class="block py-1.5 text-brand-100 hover:text-white">Outreach &amp; News</a>
           <a href="gallery.html" class="block py-1.5 text-brand-100 hover:text-white">Gallery</a>
           <a href="contact.html" class="block py-1.5 text-brand-100 hover:text-white">Contact</a>
-          <a href="${D.coursesUrl}" target="_blank" rel="noopener" class="block py-2 font-bold text-amber-300 border-t border-brand-700 mt-2">Courses Hub App ↗</a>
         </div>
       </header>
 
@@ -166,7 +161,6 @@
               <a href="grants.html" class="hover:text-white">Grants</a>
               <a href="outreach.html" class="hover:text-white">Outreach &amp; News</a>
               <a href="gallery.html" class="hover:text-white">Photo Gallery</a>
-              <a href="${D.coursesUrl}" target="_blank" rel="noopener" class="text-amber-300 hover:text-amber-200 font-semibold">Courses Hub ↗</a>
             </div>
           </div>
           <div class="space-y-1.5 text-xs">
